@@ -75,7 +75,6 @@ theorem signed_momentum_is_reciprocal_shift (L : ℕ) [NeZero L]
   · have hL : (L : ℝ) ≠ 0 := by
       exact_mod_cast (NeZero.ne L)
     simp [h]
-    push_cast
     field_simp
     ring
 

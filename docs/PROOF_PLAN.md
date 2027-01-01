@@ -111,9 +111,10 @@ volume need one operational clock/ruler convention before a physical claim.
    uses Mathlib's `ZMod.valMinAbs` to put each finite label in the principal
    momentum chart; the principal-chart bound passed hosted Lean at
    `f3bc006707909bf8d5fe1df80f51c9f1407b20c8`. The same research branch now
-   contains a proposed exact equality of each finite label's signed and
-   nonnegative-chart symbols, followed by the finite low-energy axis bound.
-   Those further theorems also require hosted compilation and audit.
+   proves exact equality of each finite label's signed and nonnegative-chart
+   symbols and the finite low-energy axis bound. Both passed hosted Lean and
+   axiom audit at `5113184a5d9072e2b4090e9afe5c5620efc613fe`; a linter
+   cleanup is being rechecked before promotion.
    The final scaled finite-torus exclusion and exact fixed-threshold count
    remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
