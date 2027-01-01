@@ -2,14 +2,23 @@
 
 ## Target and gate design
 
-Requested finish line: for one explicitly identified free branch derived from
-the V3.7 action, count the distinct three-dimensional periodic-box modes
-below a measured squared frequency. After lattice refinement, prove the
-high-frequency Weyl leading coefficient dictated by box volume and the C19
-continuum speed. State the order of limits or prove a uniform low-energy
-window. Do not insert the target coefficient, a continuum Laplacian in place
-of the native C19 symbol, a polarization multiplicity, or an arbitrary mode
-cutoff. A finite lattice alone cannot pass the requested limit.
+Requested mathematical finish line: on the vacuum transverse tangent derived
+from the V3.7 action, count the three-dimensional periodic-box modes of the
+*spatial stiffness excess* over its native rest gap. The native squared rate
+is `19^2 + c19TransportSymbol(k)`, so the refined spectral variable is
+`c19TransportSymbol(h*k)/h^2`. At fixed box length, prove its fixed-threshold
+count and then the high-threshold Weyl coefficient from the C19 second moment
+and three-dimensional ball volume. State the order of limits or prove a
+uniform low-energy window. A finite lattice alone cannot pass that limit.
+
+This spatial spectral theorem is distinct from a law for measured physical
+frequency. With native rest gap 19 fixed, dividing the whole rate by `h`
+would make that gap diverge as `h -> 0`. A physical-frequency statement needs
+a separately derived clock/ruler scaling or a specified massless occupied
+branch. The prepared Huygens branch has its own positive `masslessCoupling`
+factor multiplying the C19 symbol and cannot silently inherit the vacuum
+coefficient. Do not insert a continuum Laplacian, polarization multiplicity,
+target coefficient, or arbitrary cutoff.
 
 ## Provider map, exact scope
 
@@ -34,8 +43,11 @@ cutoff. A finite lattice alone cannot pass the requested limit.
   declarations after pin reconciliation. The missing mathematical content is
   the low-energy count and its asymptotic, not Fourier completeness.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
-  `Huygens.fixed_scale_spatial_symbol`: comparison only. We can prove the
-  needed estimate directly from C19Core and avoid a second owner dependency.
+  `Huygens.fixed_scale_spatial_symbol` and
+  `Huygens.occupied_fixed_scale_symbol`: comparison only. The prepared
+  massless branch has a distinct coupling factor; its spectral count would
+  require that factor in its leading coefficient. We can prove the vacuum
+  spatial estimate directly from C19Core and avoid a second owner dependency.
 * LeanMaxwellDerivation `9bd9bd764eb1b6edd9339b5c1c73b6f474fdb491`,
   `LeanEinstein.Wave.symbol_limit`: comparison only; its massless readout has
   a specified prepared branch, not an automatic photon interpretation.
@@ -55,8 +67,9 @@ cutoff. A finite lattice alone cannot pass the requested limit.
 
 The state is a free linearized wave branch on a specified background, not a
 live nonlinear source. Native site coordinates and lattice ticks are external
-diagnostics. Box size, frequency, and volume must be defined using one
-operational clock/ruler convention before a physical claim.
+diagnostics. The mathematical theorem fixes the physical box length as an
+explicit scale convention, not a claimed wave-built ruler. Frequency and
+volume need one operational clock/ruler convention before a physical claim.
 
 ## Stages
 
@@ -83,9 +96,11 @@ operational clock/ruler convention before a physical claim.
 5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
    with the sphere-volume coefficient. An imported geometric theorem is fine
    if its dimension, multiplicity, and normalization are verified in Lean.
-6. **Weyl law.** Combine the two limits and state the formula in measured
-   squared-frequency units. If possible, strengthen to a simultaneous window
-   where lattice spacing times frequency tends to zero.
+6. **Spatial Weyl law.** Combine the two limits and state the formula for the
+   gap-subtracted spatial stiffness. If possible, strengthen to a simultaneous
+   window where lattice spacing times square-root threshold tends to zero.
+   Derive an observer-clock conversion separately before claiming measured
+   frequency or applying the formula to the prepared massless branch.
 7. **Red team and publication.** Check a zero-mode witness, boundary modes,
    degeneracies, ordering of limits, action pin, and any unproved observer
    calibration. Run owner proof audit and Workspace guarded build. Only then
