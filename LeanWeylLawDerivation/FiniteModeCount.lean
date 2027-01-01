@@ -7,9 +7,9 @@ public import LeanDirac.FinitePeriodicFourierBasis
 # Count the actual finite periodic C19 Fourier modes
 
 The finite Fourier family and its completeness are imported from
-LeanDiracDerivation at commit `2f6c5c4`. This file only defines the spectral
-threshold predicate on those distinct labels. The Core/Dirac pin combination
-must pass hosted Lean before this bridge may be promoted.
+LeanDiracDerivation at commit `2f6c5c4`. This file defines the spectral
+threshold predicate on those distinct labels and applies the finite action
+Hessian theorem. The mixed Core/Dirac pins passed hosted Lean together.
 -/
 
 @[expose] public section
@@ -25,7 +25,7 @@ noncomputable section
 /-- Compiled action-Hessian application for a quantized periodic character at
 the V3.7 vacuum radius. This reuses the earlier Dirac certificate; it does
 not introduce an assumed dispersion operator. -/
-def quantizedActionHessianCertificate (L : ℕ) [NeZero L]
+theorem quantizedActionHessianCertificate (L : ℕ) [NeZero L]
     (label : PeriodicCubicMomentum L) (position : UniformCell2)
     (component : Fin 2) (site : PeriodicCubicSite L)
     (testAmplitude : ℂ) :=
