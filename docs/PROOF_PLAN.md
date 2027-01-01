@@ -201,11 +201,38 @@ volume need one operational clock/ruler convention before a physical claim.
 5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
    with the sphere-volume coefficient. An imported geometric theorem is fine
    if its dimension, multiplicity, and normalization are verified in Lean.
+   Candidate providers at pinned Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`:
+   `tendsto_card_div_pow_atTop_volume` for the canonical integer grid,
+   `PiLp.volume_preserving_toLp` for the coordinate/Euclidean transfer, and
+   `EuclideanSpace.volume_closedBall_fin_three` for the exact `4π/3` volume.
+   The missing implication is a compiled specialization to the entire
+   C19 integer-label sublevel set. Check boundedness, null frontier,
+   multiplicity one, and the factor `12 * (2π/boxLength)^2` before a Weyl
+   coefficient claim. No new action coefficient is permitted.
+   The direct provider also exposes
+   `BoxIntegral.unitPartition.mem_smul_span_iff` for the canonical scaled
+   integer grid. Use it to prove a bijection between grid points in the ball
+   and the integer triples in `continuumSpectralCount`; the exact signed
+   multiplicity must stay one. `EuclideanSpace.norm_eq` converts ball
+   membership to the sum-of-three-squares predicate.
+   This gate passed hosted Lean build and axiom audit at
+   `30db5c0b95dbd950664778657ec8663c23b9594d`.
+   `scaled_grid_count_eq_integer_labels` establishes multiplicity one;
+   `box_stiffness_ball_iff` keeps the action-derived factor 12;
+   `continuum_integer_radius_asymptotic` proves the full continuum
+   comparison count divided by `N^3` tends to `4*pi/3` at thresholds
+   `12 * (2*pi/boxLength)^2 * N^2`. This is not yet a native-lattice
+   high-energy law.
 6. **Spatial Weyl law.** Combine the two limits and state the formula for the
    gap-subtracted spatial stiffness. If possible, strengthen to a simultaneous
    window where lattice spacing times square-root threshold tends to zero.
    Derive an observer-clock conversion separately before claiming measured
    frequency or applying the formula to the prepared massless branch.
+   First bridge the exact-eigenvalue mismatch: Stage 4 excludes continuum
+   eigenvalues, whereas Stage 5 uses integer-radius thresholds. Candidate:
+   use thresholds strictly between integer squared radii and monotonic
+   count bounds, with an explicit quantifier order. Do not infer a diagonal
+   refinement/high-energy limit from fixed-threshold convergence alone.
 7. **Red team and publication.** Check a zero-mode witness, boundary modes,
    degeneracies, ordering of limits, action pin, and any unproved observer
    calibration. Run owner proof audit and Workspace guarded build. Only then

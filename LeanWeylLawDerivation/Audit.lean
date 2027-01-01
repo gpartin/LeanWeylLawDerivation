@@ -42,6 +42,21 @@ import LeanWeylLawDerivation
 #check WeylC19.fixed_threshold_count_eventually_of_cutoff
 #check WeylC19.exists_common_low_mode_cutoff
 #check WeylC19.fixed_threshold_count_eventually
+#check WeylC19.unit_integer_ball_volume
+#check WeylC19.unit_integer_ball_compact
+#check WeylC19.unit_integer_ball_bounded
+#check WeylC19.unit_integer_ball_measurable
+#check WeylC19.unit_integer_ball_frontier_null
+#check WeylC19.unit_integer_ball_grid_count_limit
+#check WeylC19.mem_unit_integer_ball_iff
+#check WeylC19.integer_grid_point_injective
+#check WeylC19.integer_grid_point_mem
+#check WeylC19.scaled_integer_grid_eq_range
+#check WeylC19.scaled_grid_count_eq_integer_labels
+#check WeylC19.integer_grid_point_ball_iff
+#check WeylC19.box_stiffness_ball_iff
+#check WeylC19.continuum_count_at_integer_radius
+#check WeylC19.continuum_integer_radius_asymptotic
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -83,3 +98,18 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.fixed_threshold_count_eventually_of_cutoff
 #print axioms WeylC19.exists_common_low_mode_cutoff
 #print axioms WeylC19.fixed_threshold_count_eventually
+#print axioms WeylC19.unit_integer_ball_volume
+#print axioms WeylC19.unit_integer_ball_compact
+#print axioms WeylC19.unit_integer_ball_bounded
+#print axioms WeylC19.unit_integer_ball_measurable
+#print axioms WeylC19.unit_integer_ball_frontier_null
+#print axioms WeylC19.unit_integer_ball_grid_count_limit
+#print axioms WeylC19.mem_unit_integer_ball_iff
+#print axioms WeylC19.integer_grid_point_injective
+#print axioms WeylC19.integer_grid_point_mem
+#print axioms WeylC19.scaled_integer_grid_eq_range
+#print axioms WeylC19.scaled_grid_count_eq_integer_labels
+#print axioms WeylC19.integer_grid_point_ball_iff
+#print axioms WeylC19.box_stiffness_ball_iff
+#print axioms WeylC19.continuum_count_at_integer_radius
+#print axioms WeylC19.continuum_integer_radius_asymptotic
