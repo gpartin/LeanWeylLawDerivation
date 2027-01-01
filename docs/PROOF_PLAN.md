@@ -122,9 +122,15 @@ volume need one operational clock/ruler convention before a physical claim.
    A common finite set of possible low labels is now bounded, but the exact
    fixed-threshold count comparison remains open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
-   eigenvalues, prove the native count eventually equals the continuum box
-   count. At thresholds, state and prove the appropriate one-sided bounds.
-   Current gate: apply the owner main `b29bc4fef8ef6d5d105045787161dfe967ef53db`
+   eigenvalues, this stage now passes at research head
+   `3fd7a51ebd8e04fa95a2f07584c60c350ba0755a`: the complete native and
+   continuum counts are eventually equal. `CutoffExistence.lean` proves that
+   one finite cube contains both low-mode supports, `ThresholdMargin.lean`
+   supplies a common gap, and `RefinementScale.lean` discharges the spacing
+   conditions. The hosted Lean 4.37.0 build and axiom audit passed with only
+   the standard Lean axioms. One-sided bounds at exact eigenvalues remain
+   open. The following dated notes record earlier research states.
+   Earlier gate: apply the owner main `b29bc4fef8ef6d5d105045787161dfe967ef53db`
    declarations `signed_low_label_integer_bound`, `finite_mode_threshold_agrees`,
    and `embedded_integer_label_signed` to the entire finite low-mode set.
    Pinned Mathlib supplies `Fintype.piFinset`, `Fintype.mem_piFinset`, and
