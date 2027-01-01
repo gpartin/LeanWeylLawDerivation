@@ -16,6 +16,12 @@ the lattice at fixed measured box size before taking the high-frequency
 counting limit. It does not assert a photon count or a nonlinear interacting
 sector.
 
+Verified so far: the exact native Fourier bond symbol, its fixed-scale
+quadratic error, the C19 scalar-difference eigenrelation, and a global
+principal-coordinate bound excluding additional zero modes. Dirac already
+proves the finite periodic Fourier basis on an older C19Core pin; this repo
+records it for reuse. The Weyl counting limit remains open.
+
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
