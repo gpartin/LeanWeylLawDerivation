@@ -117,3 +117,7 @@ import LeanWeylLawDerivation
 #check WeylC19.half_integer_radius_native_count_eventually
 #print axioms WeylC19.half_integer_radius_avoids
 #print axioms WeylC19.half_integer_radius_native_count_eventually
+#check WeylC19.unit_integer_ball_nested_scaling
+#check WeylC19.unit_integer_ball_real_grid_count_limit
+#print axioms WeylC19.unit_integer_ball_nested_scaling
+#print axioms WeylC19.unit_integer_ball_real_grid_count_limit
