@@ -124,6 +124,10 @@ volume need one operational clock/ruler convention before a physical claim.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
+   The first isolated research step specializes the existing C19 fourth-order
+   remainder to each actual signed finite Fourier label at fixed box length;
+   its hosted build and axiom audit are pending. A per-label error estimate
+   alone does not establish equality of the entire threshold count.
 5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
    with the sphere-volume coefficient. An imported geometric theorem is fine
    if its dimension, multiplicity, and normalization are verified in Lean.
