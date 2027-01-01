@@ -25,6 +25,17 @@ def embeddedIntegerLabel (L : ℕ) [NeZero L]
 
 #check ZMod.valMinAbs_spec
 
+/-- A period more than twice the magnitude of every integer coordinate puts
+the fixed label in the signed principal Fourier chart. -/
+theorem integer_label_chart_of_large_period (L : ℕ) [NeZero L]
+    (integerLabel : Fin 3 → ℤ)
+    (hlarge : ∀ axis, 2 * (integerLabel axis).natAbs < L) :
+    ∀ axis, -(L : ℤ) < 2 * integerLabel axis ∧
+      2 * integerLabel axis ≤ (L : ℤ) := by
+  intro axis
+  have h := hlarge axis
+  constructor <;> omega
+
 /-- Within the principal chart, the signed representative of an embedded
 integer Fourier label is exactly the original integer. The chart condition
 is strict only at the negative Nyquist boundary. -/

@@ -22,6 +22,7 @@ import LeanWeylLawDerivation
 #check WeylC19.physical_quadratic_is_box_stiffness
 #check WeylC19.finite_fixed_box_continuum_error
 #check WeylC19.embedded_integer_label_signed
+#check WeylC19.integer_label_chart_of_large_period
 #check WeylC19.embedded_integer_box_stiffness
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
@@ -44,4 +45,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.physical_quadratic_is_box_stiffness
 #print axioms WeylC19.finite_fixed_box_continuum_error
 #print axioms WeylC19.embedded_integer_label_signed
+#print axioms WeylC19.integer_label_chart_of_large_period
 #print axioms WeylC19.embedded_integer_box_stiffness
