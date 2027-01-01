@@ -124,6 +124,15 @@ volume need one operational clock/ruler convention before a physical claim.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
+   Current gate: apply the owner main `b29bc4fef8ef6d5d105045787161dfe967ef53db`
+   declarations `signed_low_label_integer_bound`, `finite_mode_threshold_agrees`,
+   and `embedded_integer_label_signed` to the entire finite low-mode set.
+   Pinned Mathlib supplies `Fintype.piFinset`, `Fintype.mem_piFinset`, and
+   `abs_le_of_sq_le_sq'`. First prove that a finite integer cube contains
+   every native low label uniformly in the grid size. Then prove the same
+   for the continuum comparison count, establish a positive separation
+   margin for off-spectrum thresholds on that cube, and derive eventual
+   equality of the two counts. No physical clock/ruler calibration is used.
    The next missing implication is stabilization of each fixed integer label
    as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
    `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),
