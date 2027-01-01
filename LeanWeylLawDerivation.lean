@@ -5,3 +5,4 @@ import LeanWeylLawDerivation.FiniteModeCount
 import LeanWeylLawDerivation.FiniteZeroMode
 import LeanWeylLawDerivation.PeriodicSymbol
 import LeanWeylLawDerivation.SignedPeriodicMomentum
+import LeanWeylLawDerivation.FiniteFixedBox

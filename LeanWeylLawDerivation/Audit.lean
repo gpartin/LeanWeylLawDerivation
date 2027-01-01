@@ -18,6 +18,9 @@ import LeanWeylLawDerivation
 #check WeylC19.finite_signed_symbol_eq
 #check WeylC19.finite_low_energy_signed_axis
 #check WeylC19.finite_fixed_box_integer_bound
+#check WeylC19.finite_fixed_box_symbol_error
+#check WeylC19.physical_quadratic_is_box_stiffness
+#check WeylC19.finite_fixed_box_continuum_error
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -35,3 +38,6 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.finite_signed_symbol_eq
 #print axioms WeylC19.finite_low_energy_signed_axis
 #print axioms WeylC19.finite_fixed_box_integer_bound
+#print axioms WeylC19.finite_fixed_box_symbol_error
+#print axioms WeylC19.physical_quadratic_is_box_stiffness
+#print axioms WeylC19.finite_fixed_box_continuum_error
