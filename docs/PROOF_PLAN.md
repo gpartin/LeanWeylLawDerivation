@@ -55,8 +55,8 @@ operational clock/ruler convention before a physical claim.
 
 1. **Action-to-symbol handoff.** Prove the normalized C19 bond quadratic
    form of a Fourier character equals the inherited symbol (passed in owner
-   CI). Prove the current-Core scalar difference eigenrelation (hosted check
-   pending). Reuse the already established Dirac finite periodic
+   CI). The current-Core scalar difference eigenrelation passed hosted Lean at
+   `484c4b543ce5b4212a4230008c60b6ff4a3d8133`. Reuse the already established Dirac finite periodic
    action-to-force result after reconciling its older Core pin; do not count
    the same proof as new mathematical content. The current owner-level
    finite action Hessian application remains open.

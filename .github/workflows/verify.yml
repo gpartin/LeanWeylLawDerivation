@@ -24,5 +24,7 @@ jobs:
           use-mathlib-cache: true
       - name: Build pinned native proof
         run: lake build LeanWeylLawDerivation
+      - name: Audit public theorem dependencies
+        run: lake env lean LeanWeylLawDerivation/Audit.lean
       - name: Preserve tracked dependency pins
         run: git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
