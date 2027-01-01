@@ -101,8 +101,11 @@ volume need one operational clock/ruler convention before a physical claim.
    excludes high Brillouin-zone modes from a fixed low-frequency count.
    Public main now contains hosted-compiled positive-face, principal-coordinate
    and unique-principal-zero bounds from PR #2. Their axiom audit reports only
-   standard Lean axioms. The final scaled finite-torus exclusion and exact
-   fixed-threshold count remain open.
+   standard Lean axioms. The next isolated proof applies the Dirac positive
+   bond result to the complete finite Fourier basis to rule out aliases at
+   zero without assuming a principal chart. Its hosted audit is pending.
+   The final scaled finite-torus exclusion and exact fixed-threshold count
+   remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
