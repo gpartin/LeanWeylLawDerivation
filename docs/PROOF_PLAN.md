@@ -134,6 +134,10 @@ volume need one operational clock/ruler convention before a physical claim.
    consumer before the finite-set/count step. The owner-specific Workspace
    discovery is currently blocked by three unrelated unregistered local
    checkouts; the `before NEW` fallback succeeded and this is a coverage gap.
+   The integer-label stabilization and its box-stiffness application passed
+   hosted Lean 4.37.0 at `9526330da3c81c1f603e0828cac6f56a0dafa3c4`;
+   this is a label bridge, not yet the threshold-count theorem. The audit
+   must explicitly include these new declarations before promotion.
    The first isolated research step specializes the existing C19 fourth-order
    remainder to each actual signed finite Fourier label at fixed box length;
    that step passed hosted build and axiom audit at
