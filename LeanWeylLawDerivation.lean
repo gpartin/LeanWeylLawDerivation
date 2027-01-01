@@ -14,3 +14,4 @@ import LeanWeylLawDerivation.ThresholdMargin
 import LeanWeylLawDerivation.FiniteLabelEquiv
 import LeanWeylLawDerivation.ContinuumCount
 import LeanWeylLawDerivation.FixedThresholdCount
+import LeanWeylLawDerivation.RefinementScale

@@ -103,8 +103,9 @@ theorem fixed_threshold_count_eq_of_resolved (L : ℕ) [NeZero L]
         hsmall hlabelSeparate
       have hscaled :
           c19TransportSymbol (periodicQuantizedMomentum L label) /
-            (boxLength / L) ^ 2 ≤ threshold :=
-        (div_le_iff₀ hspacingSq).mpr hlabel
+            (boxLength / L) ^ 2 ≤ threshold := by
+        apply (div_le_iff₀ hspacingSq).mpr
+        nlinarith only [hlabel]
       have hcomparison := hdecision.mp hscaled
       rw [finite_comparison_is_integer_box, hlabelEq] at hcomparison
       exact Finset.mem_filter.mpr ⟨hcube, hcomparison⟩
@@ -135,8 +136,9 @@ theorem fixed_threshold_count_eq_of_resolved (L : ℕ) [NeZero L]
       have hscaled := hdecision.mpr hcontinuum
       have hnative :
           c19TransportSymbol (periodicQuantizedMomentum L label) ≤
-            (boxLength / L) ^ 2 * threshold :=
-        (div_le_iff₀ hspacingSq).mp hscaled
+            (boxLength / L) ^ 2 * threshold := by
+        have hnative' := (div_le_iff₀ hspacingSq).mp hscaled
+        nlinarith only [hnative']
       change integerLabel ∈
         (Finset.univ.filter fun mode : PeriodicCubicMomentum L =>
           c19TransportSymbol (periodicQuantizedMomentum L mode) ≤

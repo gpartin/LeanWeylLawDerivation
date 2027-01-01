@@ -147,6 +147,11 @@ volume need one operational clock/ruler convention before a physical claim.
    That build exposed one deprecated simp name, removed before the next
    research check. The explicit resolved-count theorem is now under test;
    its resolution hypotheses still require an eventual-refinement proof.
+   The first complete-count hosted attempt found only two multiplication-order
+   mismatches in converting `symbol ≤ h² · threshold` to `symbol / h² ≤ threshold`;
+   those proof-script steps were made explicit without changing the theorem.
+   The new refinement-scale theorem uses the pinned Mathlib constant-over-`L`
+   limit to discharge the resolved-wave and error inequalities eventually.
    The next missing implication is stabilization of each fixed integer label
    as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
    `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),
