@@ -1,3 +1,2 @@
-import C19Core
 module
 public import LeanWeylLawDerivation.NativeSpectrum
