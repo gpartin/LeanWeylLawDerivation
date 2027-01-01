@@ -133,6 +133,10 @@ volume need one operational clock/ruler convention before a physical claim.
    for the continuum comparison count, establish a positive separation
    margin for off-spectrum thresholds on that cube, and derive eventual
    equality of the two counts. No physical clock/ruler calibration is used.
+   The native uniform-support lemma passed hosted Lean and axiom audit at
+   `2dfe011bf3fe5bf5cc4331cfd2dbce02a30a3ebb`; the continuum support
+   lemma is the next research check. Passing either support lemma alone
+   does not establish the eventual count equality.
    The next missing implication is stabilization of each fixed integer label
    as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
    `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),
