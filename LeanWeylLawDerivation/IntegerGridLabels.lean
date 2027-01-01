@@ -42,8 +42,8 @@ theorem integer_grid_point_mem (N : ℕ) [NeZero N] (label : Fin 3 → ℤ) :
   apply BoxIntegral.unitPartition.mem_smul_span_iff.mpr
   intro axis
   refine ⟨label axis, ?_⟩
-  change (N : ℝ) * ((label axis : ℝ) / (N : ℝ)) =
-    (label axis : ℝ)
+  change (label axis : ℝ) =
+    (N : ℝ) * ((label axis : ℝ) / (N : ℝ))
   have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
   field_simp [hNR]
 
