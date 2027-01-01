@@ -8,3 +8,8 @@ name = "LeanWeylLawDerivation"
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
 rev = "8a93eee2bf11813d8aabc2bec2dac035f96df7a2"
+
+[[require]]
+name = "LeanDiracDerivation"
+git = "https://github.com/gpartin/LeanDiracDerivation.git"
+rev = "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"

@@ -15,6 +15,18 @@
       "configFile": "lakefile.toml"
     },
     {
+      "type": "git",
+      "url": "https://github.com/gpartin/LeanDiracDerivation.git",
+      "rev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
+      "inputRev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "LeanDiracDerivation",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.lean"
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4",
       "type": "git",
       "subDir": null,

@@ -42,6 +42,14 @@ target coefficient, or arbitrary cutoff.
   complex Fourier basis on `(ZMod L)^3`. Stage 2 should reuse those exact
   declarations after pin reconciliation. The missing mathematical content is
   the low-energy count and its asymptotic, not Fourier completeness.
+
+Current isolated `research/dirac-provider-import` check: try a direct pinned
+Dirac import while retaining Core `8a93...`. `FiniteModeCount.lean` applies the
+Dirac basis theorem and defines a threshold count on its distinct labels.
+This branch is diagnostic until hosted Lean proves that the older Dirac pin
+builds against the current Core pin. If dependency resolution refuses the
+combination, do not silently downgrade Core or copy the Dirac proof; record
+the exact conflict and choose a reviewed compatibility route.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol` and
   `Huygens.occupied_fixed_scale_symbol`: comparison only. The prepared
