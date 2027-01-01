@@ -24,10 +24,11 @@ theorem real_grid_mem_iff (r : ℝ) (hr : r ≠ 0)
       (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)) ↔
       ∀ axis : Fin 3, r * point axis ∈
         Set.range (algebraMap ℤ ℝ) := by
-  rw [ZSpan.smul _ (inv_ne_zero hr), Module.Basis.mem_span_iff_repr_mem]
-  simp_rw [Module.Basis.repr_isUnitSMul, Pi.basisFun_repr,
-    Units.smul_def, Units.val_inv_eq_inv_val,
-    IsUnit.unit_spec, inv_inv, smul_eq_mul]
+  rw [Set.mem_inv_smul_set_iff₀ hr]
+  change r • point ∈ Submodule.span ℤ
+      (Set.range (Pi.basisFun ℝ (Fin 3))) ↔ _
+  rw [Module.Basis.mem_span_iff_repr_mem]
+  simp_rw [Pi.basisFun_repr, smul_eq_mul]
 
 /-- Map one integer triple to its real-grid point. -/
 def realGridPoint (r : ℝ) (label : Fin 3 → ℤ) : Fin 3 → ℝ :=
