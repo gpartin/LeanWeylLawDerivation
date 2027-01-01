@@ -124,6 +124,16 @@ volume need one operational clock/ruler convention before a physical claim.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
+   The next missing implication is stabilization of each fixed integer label
+   as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
+   `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),
+   and the owner `finite_fixed_box_integer_bound` plus
+   `finite_fixed_box_continuum_error` (main `0bc1da34363d7bae6a2c47da21431d2b8d2dfcec`).
+   The former bounds all low native labels; the latter controls each
+   resolved label. Prove the signed representative application in the
+   consumer before the finite-set/count step. The owner-specific Workspace
+   discovery is currently blocked by three unrelated unregistered local
+   checkouts; the `before NEW` fallback succeeded and this is a coverage gap.
    The first isolated research step specializes the existing C19 fourth-order
    remainder to each actual signed finite Fourier label at fixed box length;
    that step passed hosted build and axiom audit at
