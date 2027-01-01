@@ -31,8 +31,9 @@ theorem threshold_decision_of_abs_error
       · intro _
         exact hcomparison
       · intro _
-        have hmargin : |comparison - threshold| = threshold - comparison :=
-          abs_of_neg (sub_neg.mpr hstrict)
+        have hmargin : |comparison - threshold| = threshold - comparison := by
+          rw [abs_of_neg (sub_neg.mpr hstrict)]
+          ring
         rw [hmargin] at hseparate
         have hupper := (abs_le.mp herror).2
         by_contra hnot
