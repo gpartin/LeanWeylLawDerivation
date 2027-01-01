@@ -209,6 +209,12 @@ volume need one operational clock/ruler convention before a physical claim.
    C19 integer-label sublevel set. Check boundedness, null frontier,
    multiplicity one, and the factor `12 * (2π/boxLength)^2` before a Weyl
    coefficient claim. No new action coefficient is permitted.
+   The direct provider also exposes
+   `BoxIntegral.unitPartition.mem_smul_span_iff` for the canonical scaled
+   integer grid. Use it to prove a bijection between grid points in the ball
+   and the integer triples in `continuumSpectralCount`; the exact signed
+   multiplicity must stay one. `EuclideanSpace.norm_eq` converts ball
+   membership to the sum-of-three-squares predicate.
 6. **Spatial Weyl law.** Combine the two limits and state the formula for the
    gap-subtracted spatial stiffness. If possible, strengthen to a simultaneous
    window where lattice spacing times square-root threshold tends to zero.

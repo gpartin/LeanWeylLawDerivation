@@ -83,9 +83,9 @@ theorem unit_integer_ball_frontier_null :
 three-dimensional coordinate ball, with its volume evaluated explicitly. -/
 theorem unit_integer_ball_grid_count_limit :
     Filter.Tendsto (fun N : ℕ =>
-      (Nat.card (unitIntegerBall ∩
-        ((N : ℝ)⁻¹ • (↑(Submodule.span ℤ
-          (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)))) : ℝ) /
+      (Nat.card ↑(unitIntegerBall ∩
+        (N : ℝ)⁻¹ • (Submodule.span ℤ
+          (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)) : ℝ) /
         (N : ℝ) ^ 3)
       Filter.atTop (𝓝 (Real.pi * 4 / 3)) := by
   have hlimit := tendsto_card_div_pow_atTop_volume unitIntegerBall
@@ -98,7 +98,9 @@ condition on three coordinates. -/
 theorem mem_unit_integer_ball_iff (x : Fin 3 → ℝ) :
     x ∈ unitIntegerBall ↔
       x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 ≤ 1 := by
-  change ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 ↔ _
+  change (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin 3)) ∈
+    closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ↔ _
+  rw [mem_closedBall_zero_iff]
   rw [EuclideanSpace.norm_eq, Real.sqrt_le_iff]
   simp [Fin.sum_univ_three, sq_abs]
 

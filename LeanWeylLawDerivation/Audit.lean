@@ -49,6 +49,8 @@ import LeanWeylLawDerivation
 #check WeylC19.unit_integer_ball_frontier_null
 #check WeylC19.unit_integer_ball_grid_count_limit
 #check WeylC19.mem_unit_integer_ball_iff
+#check WeylC19.integer_grid_point_injective
+#check WeylC19.integer_grid_point_mem
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -97,3 +99,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.unit_integer_ball_frontier_null
 #print axioms WeylC19.unit_integer_ball_grid_count_limit
 #print axioms WeylC19.mem_unit_integer_ball_iff
+#print axioms WeylC19.integer_grid_point_injective
+#print axioms WeylC19.integer_grid_point_mem
