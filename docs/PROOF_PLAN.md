@@ -74,9 +74,13 @@ finite algebraic identification, not the refinement or Weyl asymptotic.
   `Real.cos_le_one_sub_mul_cos_sq` in
   `Analysis/SpecialFunctions/Trigonometric/Bounds.lean`:
   apply to each principal coordinate after proving its positive C19 face
-  bond is part of the exact symbol. `EuclideanSpace.volume_ball_fin_three`
-  supplies the sphere-volume formula later, but not the needed integer-lattice
-  point asymptotic.
+  bond is part of the exact symbol. `ZMod.valMinAbs_mem_Ioc` supplies the
+  signed principal representative. `EuclideanSpace.volume_ball_fin_three`
+  supplies the sphere-volume formula. A further source audit found
+  `ZLattice.covolume.tendsto_card_div_pow` in pinned Mathlib's
+  `Algebra/Module/ZLattice/Covolume.lean`: this generic lattice-point
+  asymptotic is a candidate for Stage 5, pending `#check`, an actual
+  three-dimensional compiled application and normalization verification.
 
 The state is a free linearized wave branch on a specified background, not a
 live nonlinear source. Native site coordinates and lattice ticks are external
@@ -110,15 +114,13 @@ volume need one operational clock/ruler convention before a physical claim.
    at `a12e0e65d14c186e00d507b8e09ed5547e01ae69`. A new isolated stage
    uses Mathlib's `ZMod.valMinAbs` to put each finite label in the principal
    momentum chart; the principal-chart bound passed hosted Lean at
-   `f3bc006707909bf8d5fe1df80f51c9f1407b20c8`. The same research branch now
+   `f3bc006707909bf8d5fe1df80f51c9f1407b20c8`. The same research branch
    proves exact equality of each finite label's signed and nonnegative-chart
-   symbols and the finite low-energy axis bound. Both passed hosted Lean and
-   axiom audit at `5113184a5d9072e2b4090e9afe5c5620efc613fe`; a linter
-   cleanup is being rechecked before promotion. The next quantitative theorem
-   proposes a fixed-box integer-label bound independent of lattice refinement;
-   it must pass a separate hosted build and audit.
-   The final scaled finite-torus exclusion and exact fixed-threshold count
-   remain open.
+   symbols, the finite low-energy axis bound, and a fixed-box integer-label
+   bound independent of lattice refinement. The complete branch passed hosted
+   build and axiom audit at `624fdf45cf18ef4af23174844c8e78a81851e52a`.
+   A common finite set of possible low labels is now bounded, but the exact
+   fixed-threshold count comparison remains open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
