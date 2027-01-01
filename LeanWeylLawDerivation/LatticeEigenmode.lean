@@ -19,7 +19,7 @@ finite-mode counting theorem. This is a source reuse, not a new Weyl law.
 
 namespace WeylC19
 
-open LeanDirac Stage1Native
+open LeanDirac
 open Complex BigOperators
 noncomputable section
 

@@ -28,6 +28,11 @@ cutoff. A finite lattice alone cannot pass the requested limit.
   this owner currently imports only Core `8a93...`. The reverse-bond identity
   in `LatticeEigenmode` is an attributed compatibility proof on the current
   pin. The finite action Hessian application is still open here.
+* The same Dirac revision's `FinitePeriodicFourierBasis.lean` already proves
+  `periodic_quantized_add_char_injective`, `..._bijective`, and the complete
+  complex Fourier basis on `(ZMod L)^3`. Stage 2 should reuse those exact
+  declarations after pin reconciliation. The missing mathematical content is
+  the low-energy count and its asymptotic, not Fourier completeness.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol`: comparison only. We can prove the
   needed estimate directly from C19Core and avoid a second owner dependency.
@@ -55,8 +60,9 @@ operational clock/ruler convention before a physical claim.
    action-to-force result after reconciling its older Core pin; do not count
    the same proof as new mathematical content. The current owner-level
    finite action Hessian application remains open.
-2. **Finite mode set.** Index all distinct Fourier modes of an N×N×N periodic
-   box once. Prove no aliases or spurious branches are counted.
+2. **Finite mode set.** Reuse and apply the Dirac finite Fourier basis after
+   reconciling its Core pin. Prove the Weyl count is a predicate on those
+   unique labels; do not re-prove completeness or count aliases twice.
 3. **Low-energy comparison.** Derive the scaled quadratic symbol and a
    uniform error on bounded physical momenta. Prove a global lower bound that
    excludes high Brillouin-zone modes from a fixed low-frequency count.
