@@ -4,10 +4,8 @@ Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
-
-public import LeanWeylLawDerivation.NativeSpectrum
-public import C19Core.Extensions.InfiniteDynamics
+import LeanWeylLawDerivation.NativeSpectrum
+import C19Core.Extensions.InfiniteDynamics
 
 /-!
 # Fourier eigenvalue of the native C19 difference
@@ -18,8 +16,6 @@ That older module pins a different C19Core revision, so this module checks the
 same local identity against the current Core pin before constructing a new
 finite-mode counting theorem. This is a source reuse, not a new Weyl law.
 -/
-
-@[expose] public section
 
 namespace WeylC19
 
