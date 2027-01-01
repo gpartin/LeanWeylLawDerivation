@@ -113,3 +113,7 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.box_stiffness_ball_iff
 #print axioms WeylC19.continuum_count_at_integer_radius
 #print axioms WeylC19.continuum_integer_radius_asymptotic
+#check WeylC19.half_integer_radius_avoids
+#check WeylC19.half_integer_radius_native_count_eventually
+#print axioms WeylC19.half_integer_radius_avoids
+#print axioms WeylC19.half_integer_radius_native_count_eventually
