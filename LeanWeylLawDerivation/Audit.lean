@@ -24,6 +24,9 @@ import LeanWeylLawDerivation
 #check WeylC19.embedded_integer_label_signed
 #check WeylC19.integer_label_chart_of_large_period
 #check WeylC19.embedded_integer_box_stiffness
+#check WeylC19.signed_integer_label_injective
+#check WeylC19.finite_signed_count_eq
+#check WeylC19.signed_low_label_integer_bound
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -47,3 +50,6 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.embedded_integer_label_signed
 #print axioms WeylC19.integer_label_chart_of_large_period
 #print axioms WeylC19.embedded_integer_box_stiffness
+#print axioms WeylC19.signed_integer_label_injective
+#print axioms WeylC19.finite_signed_count_eq
+#print axioms WeylC19.signed_low_label_integer_bound
