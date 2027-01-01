@@ -127,7 +127,6 @@ theorem finite_fixed_box_integer_bound (L : ℕ) [NeZero L]
       (boxLength / L) ^ 2 * threshold =
         boxLength ^ 2 * threshold / (L : ℝ) ^ 2 := by
     field_simp [hL]
-    ring
   rw [hleft, hright] at h
   exact (div_le_div_iff_of_pos_right (sq_pos_of_pos hLpos)).mp h
 
