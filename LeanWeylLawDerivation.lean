@@ -1,1 +1,2 @@
-import C19Core
+import LeanWeylLawDerivation.NativeSpectrum
+import LeanWeylLawDerivation.LatticeEigenmode
