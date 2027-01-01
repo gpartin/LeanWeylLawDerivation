@@ -144,6 +144,13 @@ volume need one operational clock/ruler convention before a physical claim.
    owner uniform integer bound to every member of that image. These
    declarations still do not prove eventual equality with the continuum
    count at a fixed threshold.
+   The signed-count image and its uniform bound passed hosted Lean and axiom
+   audit at `ed136fb49577fe4ea5c844dd95284e40b6a2a19c` and merged as
+   owner main `1e2efb4d804cdd68204ce586115b56333f311ecc`. Next apply
+   the already compiled `finite_fixed_box_continuum_error` to a threshold
+   separated from each comparison eigenvalue by more than the error. This
+   proves one-mode predicate agreement; uniformizing it over the bounded
+   integer triples remains the count-limit obligation.
    The first isolated research step specializes the existing C19 fourth-order
    remainder to each actual signed finite Fourier label at fixed box length;
    that step passed hosted build and axiom audit at
