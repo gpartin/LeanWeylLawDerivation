@@ -36,6 +36,8 @@ import LeanWeylLawDerivation
 #check WeylC19.signed_embedded_label_of_cube
 #check WeylC19.finite_comparison_is_integer_box
 #check WeylC19.continuum_count_eq_integer_cube
+#check WeylC19.fixed_threshold_count_eq_of_resolved
+#check WeylC19.integer_cube_momentum_band
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -71,3 +73,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.signed_embedded_label_of_cube
 #print axioms WeylC19.finite_comparison_is_integer_box
 #print axioms WeylC19.continuum_count_eq_integer_cube
+#print axioms WeylC19.fixed_threshold_count_eq_of_resolved
+#print axioms WeylC19.integer_cube_momentum_band

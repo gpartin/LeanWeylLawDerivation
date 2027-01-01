@@ -42,7 +42,7 @@ theorem continuum_count_eq_integer_cube
         integerBoxStiffness boxLength integerLabel ≤ threshold) :
           Set (Fin 3 → ℤ)) := by
     ext integerLabel
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter]
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter]
     constructor
     · intro hlow
       exact ⟨continuum_low_labels_in_integer_cube boxLength threshold cutoff
