@@ -42,8 +42,10 @@ theorem integer_grid_point_mem (N : ℕ) [NeZero N] (label : Fin 3 → ℤ) :
   apply BoxIntegral.unitPartition.mem_smul_span_iff.mpr
   intro axis
   refine ⟨label axis, ?_⟩
-  dsimp [integerGridPoint]
-  simp [NeZero.ne N]
+  change (N : ℝ) * ((label axis : ℝ) / (N : ℝ)) =
+    (label axis : ℝ)
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
+  field_simp [hNR]
 
 /-- The scaled canonical grid contains exactly the embedded integer triples. -/
 theorem scaled_integer_grid_eq_range (N : ℕ) [NeZero N] :
@@ -65,7 +67,7 @@ theorem scaled_integer_grid_eq_range (N : ℕ) [NeZero N] :
     have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
     funext axis
     dsimp [integerGridPoint]
-    apply (eq_div_iff hNR).mpr
+    apply (div_eq_iff hNR).mpr
     nlinarith only [hlabel axis]
   · rintro ⟨label, rfl⟩
     exact integer_grid_point_mem N label
@@ -78,13 +80,12 @@ theorem scaled_grid_count_eq_integer_labels (N : ℕ) (hN : N ≠ 0)
       (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
         (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ))) : Type) =
       Set.ncard {label : Fin 3 → ℤ | integerGridPoint N label ∈ region} := by
-  letI : NeZero N := ⟨hN⟩
   have hset : region ∩
       (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
         (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)) =
       integerGridPoint N ''
         {label : Fin 3 → ℤ | integerGridPoint N label ∈ region} := by
-    rw [scaled_integer_grid_eq_range]
+    rw [@scaled_integer_grid_eq_range N ⟨hN⟩]
     ext point
     simp only [Set.mem_inter_iff, Set.mem_range, Set.mem_image,
       Set.mem_ofPred_eq]
