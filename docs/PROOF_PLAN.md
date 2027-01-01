@@ -151,6 +151,12 @@ volume need one operational clock/ruler convention before a physical claim.
    separated from each comparison eigenvalue by more than the error. This
    proves one-mode predicate agreement; uniformizing it over the bounded
    integer triples remains the count-limit obligation.
+   That per-mode threshold theorem passed hosted Lean and explicit axiom
+   audit at `334abe99a010502838a7a8c5aaf6371f4d6b306a` and merged as
+   owner main `c4121edac1a210737eed9d2136191e49f9988ab6`. Its first
+   hosted attempt failed on a missing algebraic rewrite; the corrected head
+   passed without changing the mathematical statement. The whole-count
+   conclusion is still open.
    The first isolated research step specializes the existing C19 fourth-order
    remainder to each actual signed finite Fourier label at fixed box length;
    that step passed hosted build and axiom audit at

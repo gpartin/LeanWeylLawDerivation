@@ -19,11 +19,21 @@ sector. The vacuum branch has native rest gap 19; a measured-frequency Weyl
 law needs a separate clock/ruler conversion and does not follow merely by
 dividing the whole native frequency by lattice spacing.
 
-Verified so far: the exact native Fourier bond symbol, its fixed-scale
-quadratic error, the C19 scalar-difference eigenrelation, and a global
-principal-coordinate bound excluding additional zero modes. Dirac already
-proves the finite periodic Fourier basis on an older C19Core pin; this repo
-records it for reuse. The Weyl counting limit remains open.
+Verified so far: the exact action-derived finite Fourier stiffness, reuse of
+Dirac's complete finite periodic Fourier basis, the unique zero mode, and a
+uniform bound that keeps every fixed-threshold low mode in a bounded signed
+integer region as the grid is refined. The exact finite mode count is
+unchanged when expressed through signed integer triples. For each resolved
+mode, the finite-box error bound also proves agreement with the continuum
+quadratic box spectrum on either side of a separated threshold. The
+three-dimensional quadratic coefficient comes from C19 geometry.
+
+The next mathematical gate is to make the per-mode comparison uniform over
+the bounded integer region and prove eventual equality of the finite and
+continuum box counts at thresholds away from eigenvalues. The integer-lattice
+ball asymptotic, the ordered Weyl limit, and operational clock/ruler
+calibration remain open. Passing Lean compilation of the present modules
+does not establish any of those conclusions.
 
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
 
