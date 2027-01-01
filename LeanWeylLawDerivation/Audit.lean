@@ -133,3 +133,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.real_box_stiffness_ball_iff
 #print axioms WeylC19.continuum_count_at_real_radius
 #print axioms WeylC19.continuum_real_radius_asymptotic
+#check WeylC19.ordered_native_spatial_weyl
+#print axioms WeylC19.ordered_native_spatial_weyl
