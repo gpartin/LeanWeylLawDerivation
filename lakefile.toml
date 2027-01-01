@@ -1,0 +1,10 @@
+name = "LeanWeylLawDerivation"
+defaultTargets = ["LeanWeylLawDerivation"]
+
+[[lean_lib]]
+name = "LeanWeylLawDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "8a93eee2bf11813d8aabc2bec2dac035f96df7a2"

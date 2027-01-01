@@ -1,0 +1,69 @@
+# C19 Weyl-law proof plan
+
+## Target and gate design
+
+Requested finish line: for one explicitly identified free branch derived from
+the V3.7 action, count the distinct three-dimensional periodic-box modes
+below a measured squared frequency. After lattice refinement, prove the
+high-frequency Weyl leading coefficient dictated by box volume and the C19
+continuum speed. State the order of limits or prove a uniform low-energy
+window. Do not insert the target coefficient, a continuum Laplacian in place
+of the native C19 symbol, a polarization multiplicity, or an arbitrary mode
+cutoff. A finite lattice alone cannot pass the requested limit.
+
+## Provider map, exact scope
+
+* C19Core `8a93eee2bf11813d8aabc2bec2dac035f96df7a2`,
+  `LeanDirac.c19TransportSymbol`, `c19_second_moment_isotropic`,
+  `c19_symbol_exact_quadratic_plus_remainder`, and
+  `c19_spatial_remainder_bound`: import the native area-bond symbol and its
+  derived quadratic coefficient 12. Check exact statements in the consumer.
+* LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
+  `Huygens.fixed_scale_spatial_symbol`: comparison only. We can prove the
+  needed estimate directly from C19Core and avoid a second owner dependency.
+* LeanMaxwellDerivation `9bd9bd764eb1b6edd9339b5c1c73b6f474fdb491`,
+  `LeanEinstein.Wave.symbol_limit`: comparison only; its massless readout has
+  a specified prepared branch, not an automatic photon interpretation.
+* LeanPool `FunctionSpaces/MeasureSpaces/Spectral/LocalWeyl.lean` at indexed
+  main `e17b20495593b6877267a3fdd9856c17959b4e30` proves a torus local
+  Weyl **upper bound**, not the C19 leading asymptotic. Reuse only if the
+  actual statement and dependency graph fit. The Workspace external scan
+  could not refresh Mathlib/TauCeti/LeanPool over local Git; coverage is
+  incomplete.
+
+The state is a free linearized wave branch on a specified background, not a
+live nonlinear source. Native site coordinates and lattice ticks are external
+diagnostics. Box size, frequency, and volume must be defined using one
+operational clock/ruler convention before a physical claim.
+
+## Stages
+
+1. **Action-to-symbol handoff.** Import the exact C19 bond symbol and prove
+   each periodic Fourier character has the claimed native eigenvalue.
+2. **Finite mode set.** Index all distinct Fourier modes of an N×N×N periodic
+   box once. Prove no aliases or spurious branches are counted.
+3. **Low-energy comparison.** Derive the scaled quadratic symbol and a
+   uniform error on bounded physical momenta. Prove a global lower bound that
+   excludes high Brillouin-zone modes from a fixed low-frequency count.
+4. **Fixed-threshold refinement.** For thresholds away from continuum
+   eigenvalues, prove the native count eventually equals the continuum box
+   count. At thresholds, state and prove the appropriate one-sided bounds.
+5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
+   with the sphere-volume coefficient. An imported geometric theorem is fine
+   if its dimension, multiplicity, and normalization are verified in Lean.
+6. **Weyl law.** Combine the two limits and state the formula in measured
+   squared-frequency units. If possible, strengthen to a simultaneous window
+   where lattice spacing times frequency tends to zero.
+7. **Red team and publication.** Check a zero-mode witness, boundary modes,
+   degeneracies, ordering of limits, action pin, and any unproved observer
+   calibration. Run owner proof audit and Workspace guarded build. Only then
+   prepare the downstream LeanPool card, challenge/submission pair, 1,000
+   substantive qualifying lines if required for a new card, and its strict
+   current-main precheck.
+
+## Stop conditions
+
+If the C19 operator admits another low-energy zero, or the only route to the
+target formula inserts the continuum spectrum, stop and record the exact
+counterexample. If operational frequency/volume is not yet derived, publish
+only a coordinate-lattice spectral theorem with that limitation explicit.
