@@ -121,3 +121,10 @@ import LeanWeylLawDerivation
 #check WeylC19.unit_integer_ball_real_grid_count_limit
 #print axioms WeylC19.unit_integer_ball_nested_scaling
 #print axioms WeylC19.unit_integer_ball_real_grid_count_limit
+#check WeylC19.real_grid_mem_iff
+#check WeylC19.real_scaled_grid_count_eq_integer_labels
+#print axioms WeylC19.real_grid_mem_iff
+#print axioms WeylC19.real_grid_point_injective
+#print axioms WeylC19.real_grid_point_mem
+#print axioms WeylC19.real_scaled_grid_eq_range
+#print axioms WeylC19.real_scaled_grid_count_eq_integer_labels
