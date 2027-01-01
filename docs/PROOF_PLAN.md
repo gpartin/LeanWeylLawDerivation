@@ -45,6 +45,13 @@ cutoff. A finite lattice alone cannot pass the requested limit.
   actual statement and dependency graph fit. The Workspace external scan
   could not refresh Mathlib/TauCeti/LeanPool over local Git; coverage is
   incomplete.
+* Mathlib at pinned revision `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`,
+  `Real.cos_le_one_sub_mul_cos_sq` in
+  `Analysis/SpecialFunctions/Trigonometric/Bounds.lean`:
+  apply to each principal coordinate after proving its positive C19 face
+  bond is part of the exact symbol. `EuclideanSpace.volume_ball_fin_three`
+  supplies the sphere-volume formula later, but not the needed integer-lattice
+  point asymptotic.
 
 The state is a free linearized wave branch on a specified background, not a
 live nonlinear source. Native site coordinates and lattice ticks are external
