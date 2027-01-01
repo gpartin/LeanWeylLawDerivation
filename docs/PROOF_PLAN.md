@@ -233,6 +233,16 @@ volume need one operational clock/ruler convention before a physical claim.
    use thresholds strictly between integer squared radii and monotonic
    count bounds, with an explicit quantifier order. Do not infer a diagonal
    refinement/high-energy limit from fixed-threshold convergence alone.
+   The ordered limit now passes hosted Lean build and axiom audit at
+   `edbb1f1b86d10fdf29eccb48c99e689d43892e3a`.
+   `RealRadiusCount.lean` applies pinned Mathlib's real-radius grid theorem
+   after proving positive scaling of the unit ball. `RealGridLabels.lean`
+   verifies the one-to-one integer-label bridge at arbitrary nonzero real
+   scale. `RealQuadraticCount.lean` proves the full comparison count divided
+   by `r^3` tends to `4*pi/3` as real `r` grows. `OrderedWeyl.lean` combines
+   this with the prior fixed-threshold native theorem, explicitly choosing
+   radius first and refinement second, and proves off-spectrum radii are
+   unbounded. No simultaneous window or observer calibration is asserted.
 7. **Red team and publication.** Check a zero-mode witness, boundary modes,
    degeneracies, ordering of limits, action pin, and any unproved observer
    calibration. Run owner proof audit and Workspace guarded build. Only then

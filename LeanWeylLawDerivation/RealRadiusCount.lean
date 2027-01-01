@@ -47,7 +47,7 @@ theorem unit_integer_ball_nested_scaling :
     simpa only [mem_closedBall_zero_iff] using hscaled
   refine ⟨(x / y) • u, hmem, ?_⟩
   have hmul : y * (x / y) = x := by field_simp [hy.ne']
-  simpa only [smul_smul, hmul]
+  simp only [smul_smul, hmul]
 
 /-- The exact three-dimensional ball coefficient holds for arbitrary real
 grid radii tending to infinity, rather than only integer radii. -/
