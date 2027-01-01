@@ -22,11 +22,30 @@ noncomputable section
 
 #check tendsto_card_div_pow_atTop_volume
 #check PiLp.volume_preserving_toLp
+#check WithLp.toLp
+#check PiLp.homeomorph
 #check EuclideanSpace.volume_closedBall_fin_three
 
 /-- The Euclidean unit ball in the coordinate space used by integer triples. -/
 def unitIntegerBall : Set (Fin 3 → ℝ) :=
-  (PiLp.toLp 2) ⁻¹' (closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)
+  (WithLp.toLp 2) ⁻¹' (closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)
+
+/-- The coordinate ball is compact, hence bounded and measurable. -/
+theorem unit_integer_ball_compact : IsCompact unitIntegerBall := by
+  let h := PiLp.homeomorph 2 (fun _ : Fin 3 => ℝ)
+  have himage :
+      unitIntegerBall =
+        h '' (closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
+    change h.symm ⁻¹' _ = _
+    rw [h.preimage_symm]
+  rw [himage]
+  exact (isCompact_closedBall _ _).image h.continuous
+
+theorem unit_integer_ball_bounded : Bornology.IsBounded unitIntegerBall :=
+  unit_integer_ball_compact.isBounded
+
+theorem unit_integer_ball_measurable : MeasurableSet unitIntegerBall :=
+  unit_integer_ball_compact.isClosed.measurableSet
 
 /-- The coordinate ball has the ordinary three-dimensional Euclidean volume. -/
 theorem unit_integer_ball_volume :
