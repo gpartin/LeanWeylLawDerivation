@@ -45,6 +45,13 @@ cutoff. A finite lattice alone cannot pass the requested limit.
   actual statement and dependency graph fit. The Workspace external scan
   could not refresh Mathlib/TauCeti/LeanPool over local Git; coverage is
   incomplete.
+* Mathlib at pinned revision `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`,
+  `Real.cos_le_one_sub_mul_cos_sq` in
+  `Analysis/SpecialFunctions/Trigonometric/Bounds.lean`:
+  apply to each principal coordinate after proving its positive C19 face
+  bond is part of the exact symbol. `EuclideanSpace.volume_ball_fin_three`
+  supplies the sphere-volume formula later, but not the needed integer-lattice
+  point asymptotic.
 
 The state is a free linearized wave branch on a specified background, not a
 live nonlinear source. Native site coordinates and lattice ticks are external
@@ -66,6 +73,9 @@ operational clock/ruler convention before a physical claim.
 3. **Low-energy comparison.** Derive the scaled quadratic symbol and a
    uniform error on bounded physical momenta. Prove a global lower bound that
    excludes high Brillouin-zone modes from a fixed low-frequency count.
+   The current research branch has a hosted-compiled positive-face bound and
+   principal-coordinate quadratic bound; zero uniqueness and the final
+   scaled finite-torus exclusion are still under audit.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
