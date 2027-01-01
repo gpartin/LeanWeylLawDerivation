@@ -126,8 +126,11 @@ volume need one operational clock/ruler convention before a physical claim.
    count. At thresholds, state and prove the appropriate one-sided bounds.
    The first isolated research step specializes the existing C19 fourth-order
    remainder to each actual signed finite Fourier label at fixed box length;
-   its hosted build and axiom audit are pending. A per-label error estimate
-   alone does not establish equality of the entire threshold count.
+   that step passed hosted build and axiom audit at
+   `74609d3a5dfcbee53a3bee4412d21f912da50672`. A linter cleanup and the
+   explicit three-dimensional box-stiffness form are pending hosted audit.
+   A per-label error estimate alone does not establish equality of the
+   entire threshold count.
 5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
    with the sphere-volume coefficient. An imported geometric theorem is fine
    if its dimension, multiplicity, and normalization are verified in Lean.
