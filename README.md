@@ -35,9 +35,19 @@ the grid is refined. The auxiliary finite cutoff is proved to exist and
 does not truncate either count. The hosted Lean 4.37.0 build and public
 theorem-axiom audit passed at `3fd7a51ebd8e04fa95a2f07584c60c350ba0755a`.
 
-The integer-lattice ball asymptotic, the ordered Weyl limit, and operational
-clock/ruler calibration remain open. This fixed-threshold result is not yet
-the high-energy Weyl law.
+The three-dimensional integer-lattice ball gate now passes as well. The
+complete continuum comparison count, at thresholds
+`12 * (2 * pi / boxLength)^2 * N^2`, divided by `N^3`, tends to `4*pi/3`.
+The proof identifies every integer triple with exactly one point of
+Mathlib's canonical scaled grid, proves that the C19 quadratic threshold
+selects precisely the unit ball, and uses the verified ball-volume theorem.
+The hosted Lean 4.37.0 build and public theorem-axiom audit passed at
+`30db5c0b95dbd950664778657ec8663c23b9594d`.
+
+The ordered native Weyl limit, extension beyond integer-radius thresholds,
+and operational clock/ruler calibration remain open. Fixed-threshold
+convergence alone does not justify exchanging refinement and high-energy
+limits.
 
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
 
