@@ -11,6 +11,8 @@ import LeanWeylLawDerivation
 #check WeylC19.finite_labels_bijective
 #check WeylC19.finite_spectral_count_is_action_gap
 #check WeylC19.finite_spectral_count_le_total
+#check WeylC19.finite_symbol_zero_label
+#check WeylC19.finite_zero_gap_count
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -21,3 +23,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.finite_labels_bijective
 #print axioms WeylC19.finite_spectral_count_is_action_gap
 #print axioms WeylC19.finite_spectral_count_le_total
+#print axioms WeylC19.finite_symbol_zero_label
+#print axioms WeylC19.finite_zero_gap_count

@@ -2,3 +2,4 @@ import LeanWeylLawDerivation.NativeSpectrum
 import LeanWeylLawDerivation.LatticeEigenmode
 import LeanWeylLawDerivation.LowEnergyExclusion
 import LeanWeylLawDerivation.FiniteModeCount
+import LeanWeylLawDerivation.FiniteZeroMode
