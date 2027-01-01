@@ -18,6 +18,16 @@ cutoff. A finite lattice alone cannot pass the requested limit.
   `c19_symbol_exact_quadratic_plus_remainder`, and
   `c19_spatial_remainder_bound`: import the native area-bond symbol and its
   derived quadratic coefficient 12. Check exact statements in the consumer.
+* LeanDiracDerivation `2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2`,
+  `LeanDirac.periodic_c19_action_hessian_mode_force`,
+  `periodicC19QuantizedMode`, and
+  `c19_complex_difference_is_transport_symbol`: the finite periodic
+  action-to-eigenvalue argument already exists on the older Core pin
+  `0604380407f4bf6806e378802ae226bcc0826383`. Compare it rather than
+  claiming a new action handoff. A direct import would mix Core revisions;
+  this owner currently imports only Core `8a93...`. The reverse-bond identity
+  in `LatticeEigenmode` is an attributed compatibility proof on the current
+  pin. The finite action Hessian application is still open here.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol`: comparison only. We can prove the
   needed estimate directly from C19Core and avoid a second owner dependency.
@@ -38,8 +48,13 @@ operational clock/ruler convention before a physical claim.
 
 ## Stages
 
-1. **Action-to-symbol handoff.** Import the exact C19 bond symbol and prove
-   each periodic Fourier character has the claimed native eigenvalue.
+1. **Action-to-symbol handoff.** Prove the normalized C19 bond quadratic
+   form of a Fourier character equals the inherited symbol (passed in owner
+   CI). Prove the current-Core scalar difference eigenrelation (hosted check
+   pending). Reuse the already established Dirac finite periodic
+   action-to-force result after reconciling its older Core pin; do not count
+   the same proof as new mathematical content. The current owner-level
+   finite action Hessian application remains open.
 2. **Finite mode set.** Index all distinct Fourier modes of an N×N×N periodic
    box once. Prove no aliases or spurious branches are counted.
 3. **Low-energy comparison.** Derive the scaled quadratic symbol and a

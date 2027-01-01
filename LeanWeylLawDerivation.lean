@@ -1,2 +1,3 @@
 module
 public import LeanWeylLawDerivation.NativeSpectrum
+public import LeanWeylLawDerivation.LatticeEigenmode

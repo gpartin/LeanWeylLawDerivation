@@ -9,12 +9,14 @@ module
 public import C19Core.Extensions.Stencil
 
 /-!
-# Native C19 bond energy of a Fourier character
+# Normalized native C19 bond quadratic form of a Fourier character
 
-This is an action-to-symbol gate. The bond energy is the actual C19 weighted
-difference of the inherited cubic character. Its value is proved equal to
-the imported native transport symbol, rather than chosen to be that symbol.
-No mode count or Weyl asymptotic is asserted in this module.
+This is the geometry-to-symbol portion of the action handoff. The expression
+is the C19 weighted difference of a unit character, before the full area's
+field substitution and `1 / (2 * chi0^2)` prefactor. Its value is proved
+equal to the imported native transport symbol rather than chosen to be that
+symbol. The finite periodic operator eigenrelation, mode count, and Weyl
+asymptotic are separate obligations.
 -/
 
 @[expose] public section
@@ -24,7 +26,7 @@ namespace WeylC19
 open LeanDirac
 noncomputable section
 
-/-- The directed weighted C19 bond energy of one plane-wave mode at a site. -/
+/-- The directed weighted C19 bond quadratic form of one unit character. -/
 def nativeModeBondEnergy (k : LatticeMomentum) (site : InfiniteCubicSite) : ℝ :=
   ∑ direction : C19Neighbor,
     c19Weight direction *
