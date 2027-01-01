@@ -28,12 +28,16 @@ mode, the finite-box error bound also proves agreement with the continuum
 quadratic box spectrum on either side of a separated threshold. The
 three-dimensional quadratic coefficient comes from C19 geometry.
 
-The next mathematical gate is to make the per-mode comparison uniform over
-the bounded integer region and prove eventual equality of the finite and
-continuum box counts at thresholds away from eigenvalues. The integer-lattice
-ball asymptotic, the ordered Weyl limit, and operational clock/ruler
-calibration remain open. Passing Lean compilation of the present modules
-does not establish any of those conclusions.
+The fixed-threshold counting gate now passes: for any fixed box length and
+threshold away from the continuum box spectrum, the **complete** native
+C19 count eventually equals the **complete** continuum integer-box count as
+the grid is refined. The auxiliary finite cutoff is proved to exist and
+does not truncate either count. The hosted Lean 4.37.0 build and public
+theorem-axiom audit passed at `3fd7a51ebd8e04fa95a2f07584c60c350ba0755a`.
+
+The integer-lattice ball asymptotic, the ordered Weyl limit, and operational
+clock/ruler calibration remain open. This fixed-threshold result is not yet
+the high-energy Weyl law.
 
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
 

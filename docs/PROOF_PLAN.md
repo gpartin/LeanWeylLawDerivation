@@ -122,8 +122,42 @@ volume need one operational clock/ruler convention before a physical claim.
    A common finite set of possible low labels is now bounded, but the exact
    fixed-threshold count comparison remains open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
-   eigenvalues, prove the native count eventually equals the continuum box
-   count. At thresholds, state and prove the appropriate one-sided bounds.
+   eigenvalues, this stage now passes at research head
+   `3fd7a51ebd8e04fa95a2f07584c60c350ba0755a`: the complete native and
+   continuum counts are eventually equal. `CutoffExistence.lean` proves that
+   one finite cube contains both low-mode supports, `ThresholdMargin.lean`
+   supplies a common gap, and `RefinementScale.lean` discharges the spacing
+   conditions. The hosted Lean 4.37.0 build and axiom audit passed with only
+   the standard Lean axioms. One-sided bounds at exact eigenvalues remain
+   open. The following dated notes record earlier research states.
+   Earlier gate: apply the owner main `b29bc4fef8ef6d5d105045787161dfe967ef53db`
+   declarations `signed_low_label_integer_bound`, `finite_mode_threshold_agrees`,
+   and `embedded_integer_label_signed` to the entire finite low-mode set.
+   Pinned Mathlib supplies `Fintype.piFinset`, `Fintype.mem_piFinset`, and
+   `abs_le_of_sq_le_sq'`. First prove that a finite integer cube contains
+   every native low label uniformly in the grid size. Then prove the same
+   for the continuum comparison count, establish a positive separation
+   margin for off-spectrum thresholds on that cube, and derive eventual
+   equality of the two counts. No physical clock/ruler calibration is used.
+   The native uniform-support lemma passed hosted Lean and axiom audit at
+   `2dfe011bf3fe5bf5cc4331cfd2dbce02a30a3ebb`; the continuum support
+   lemma is the next research check. Passing either support lemma alone
+   does not establish the eventual count equality.
+   The continuum-support and finite positive-margin lemmas passed hosted
+   Lean with standard-axiom audit at `27a754d692c97ba2296edc505b958d48f66655bb`.
+   Next compile both inverse signed-label maps and the full comparison
+   `Set.ncard` bridge, then connect the native and comparison predicates
+   uniformly on this common finite cube.
+   The inverse-label maps and full continuum comparison count passed hosted
+   Lean and axiom audit at `ae94b0370d50be33a538c7dc6a37bffdb5ddad9d`.
+   That build exposed one deprecated simp name, removed before the next
+   research check. The explicit resolved-count theorem is now under test;
+   its resolution hypotheses still require an eventual-refinement proof.
+   The first complete-count hosted attempt found only two multiplication-order
+   mismatches in converting `symbol ≤ h² · threshold` to `symbol / h² ≤ threshold`;
+   those proof-script steps were made explicit without changing the theorem.
+   The new refinement-scale theorem uses the pinned Mathlib constant-over-`L`
+   limit to discharge the resolved-wave and error inequalities eventually.
    The next missing implication is stabilization of each fixed integer label
    as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
    `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),

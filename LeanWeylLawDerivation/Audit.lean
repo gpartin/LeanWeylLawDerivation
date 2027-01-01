@@ -29,6 +29,19 @@ import LeanWeylLawDerivation
 #check WeylC19.signed_low_label_integer_bound
 #check WeylC19.finite_mode_threshold_agrees
 #check WeylC19.threshold_decision_of_abs_error
+#check WeylC19.signed_low_labels_in_integer_cube
+#check WeylC19.continuum_low_labels_in_integer_cube
+#check WeylC19.integer_cube_threshold_margin
+#check WeylC19.embedded_signed_label
+#check WeylC19.signed_embedded_label_of_cube
+#check WeylC19.finite_comparison_is_integer_box
+#check WeylC19.continuum_count_eq_integer_cube
+#check WeylC19.fixed_threshold_count_eq_of_resolved
+#check WeylC19.integer_cube_momentum_band
+#check WeylC19.eventually_resolved_spacing
+#check WeylC19.fixed_threshold_count_eventually_of_cutoff
+#check WeylC19.exists_common_low_mode_cutoff
+#check WeylC19.fixed_threshold_count_eventually
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -57,3 +70,16 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.signed_low_label_integer_bound
 #print axioms WeylC19.finite_mode_threshold_agrees
 #print axioms WeylC19.threshold_decision_of_abs_error
+#print axioms WeylC19.signed_low_labels_in_integer_cube
+#print axioms WeylC19.continuum_low_labels_in_integer_cube
+#print axioms WeylC19.integer_cube_threshold_margin
+#print axioms WeylC19.embedded_signed_label
+#print axioms WeylC19.signed_embedded_label_of_cube
+#print axioms WeylC19.finite_comparison_is_integer_box
+#print axioms WeylC19.continuum_count_eq_integer_cube
+#print axioms WeylC19.fixed_threshold_count_eq_of_resolved
+#print axioms WeylC19.integer_cube_momentum_band
+#print axioms WeylC19.eventually_resolved_spacing
+#print axioms WeylC19.fixed_threshold_count_eventually_of_cutoff
+#print axioms WeylC19.exists_common_low_mode_cutoff
+#print axioms WeylC19.fixed_threshold_count_eventually
