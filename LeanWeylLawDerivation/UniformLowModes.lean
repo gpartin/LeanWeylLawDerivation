@@ -100,8 +100,8 @@ theorem continuum_low_labels_in_integer_cube
   change threshold < q * (cutoff : ℝ) ^ 2 at hcutoff
   have hsquare : (((integerLabel axis : ℤ) : ℝ) ^ 2) ≤
       (cutoff : ℝ) ^ 2 :=
-    ((mul_lt_mul_left hq).mp
-      (lt_of_le_of_lt (hscaled.trans hlow) hcutoff)).le
+    (lt_of_mul_lt_mul_left
+      (lt_of_le_of_lt (hscaled.trans hlow) hcutoff) hq.le).le
   have hreal := abs_le_of_sq_le_sq' hsquare (Nat.cast_nonneg cutoff)
   have hlower : -(cutoff : ℤ) ≤ integerLabel axis := by
     exact_mod_cast hreal.1

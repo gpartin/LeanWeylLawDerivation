@@ -31,6 +31,7 @@ import LeanWeylLawDerivation
 #check WeylC19.threshold_decision_of_abs_error
 #check WeylC19.signed_low_labels_in_integer_cube
 #check WeylC19.continuum_low_labels_in_integer_cube
+#check WeylC19.integer_cube_threshold_margin
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -61,3 +62,4 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.threshold_decision_of_abs_error
 #print axioms WeylC19.signed_low_labels_in_integer_cube
 #print axioms WeylC19.continuum_low_labels_in_integer_cube
+#print axioms WeylC19.integer_cube_threshold_margin
