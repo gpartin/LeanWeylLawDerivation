@@ -17,7 +17,7 @@ or spectral multiplicity is selected here.
 
 namespace WeylC19
 
-open MeasureTheory Metric
+open MeasureTheory Metric Pointwise
 open scoped Topology
 noncomputable section
 

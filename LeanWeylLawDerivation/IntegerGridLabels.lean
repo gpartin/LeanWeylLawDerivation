@@ -14,6 +14,7 @@ The map below preserves one label per point at every positive scale.
 
 namespace WeylC19
 
+open Pointwise
 noncomputable section
 
 #check BoxIntegral.unitPartition.mem_smul_span_iff
@@ -43,6 +44,59 @@ theorem integer_grid_point_mem (N : ℕ) [NeZero N] (label : Fin 3 → ℤ) :
   refine ⟨label axis, ?_⟩
   dsimp [integerGridPoint]
   simp [NeZero.ne N]
+
+/-- The scaled canonical grid contains exactly the embedded integer triples. -/
+theorem scaled_integer_grid_eq_range (N : ℕ) [NeZero N] :
+    (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
+      (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)) =
+      Set.range (integerGridPoint N) := by
+  ext point
+  constructor
+  · intro hpoint
+    have hcoordinates :=
+      (BoxIntegral.unitPartition.mem_smul_span_iff).mp hpoint
+    have hexists : ∀ axis : Fin 3, ∃ value : ℤ,
+        (value : ℝ) = (N : ℝ) * point axis := by
+      intro axis
+      exact Set.mem_range.mp (hcoordinates axis)
+    classical
+    choose label hlabel using hexists
+    refine ⟨label, ?_⟩
+    have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
+    funext axis
+    dsimp [integerGridPoint]
+    apply (eq_div_iff hNR).mpr
+    nlinarith only [hlabel axis]
+  · rintro ⟨label, rfl⟩
+    exact integer_grid_point_mem N label
+
+/-- Counting scaled grid points in any region is the same as counting their
+integer labels, with no lost or duplicated labels. -/
+theorem scaled_grid_count_eq_integer_labels (N : ℕ) (hN : N ≠ 0)
+    (region : Set (Fin 3 → ℝ)) :
+    Nat.card (↑(region ∩
+      (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
+        (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ))) : Type) =
+      Set.ncard {label : Fin 3 → ℤ | integerGridPoint N label ∈ region} := by
+  letI : NeZero N := ⟨hN⟩
+  have hset : region ∩
+      (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
+        (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ)) =
+      integerGridPoint N ''
+        {label : Fin 3 → ℤ | integerGridPoint N label ∈ region} := by
+    rw [scaled_integer_grid_eq_range]
+    ext point
+    simp only [Set.mem_inter_iff, Set.mem_range, Set.mem_image,
+      Set.mem_ofPred_eq]
+    constructor
+    · rintro ⟨hregion, ⟨label, rfl⟩⟩
+      exact ⟨label, hregion, rfl⟩
+    · rintro ⟨label, hregion, rfl⟩
+      exact ⟨hregion, ⟨label, rfl⟩⟩
+  change (region ∩
+    (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
+      (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ))).ncard = _
+  rw [hset, Set.ncard_image_of_injective _ (integer_grid_point_injective N hN)]
 
 end
 end WeylC19
