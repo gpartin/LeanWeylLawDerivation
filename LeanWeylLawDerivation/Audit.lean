@@ -9,6 +9,7 @@ import LeanWeylLawDerivation
 #check WeylC19.principal_zero_unique
 #check WeylC19.quantizedActionHessianCertificate
 #check WeylC19.finite_labels_bijective
+#check WeylC19.finite_spectral_count_is_action_gap
 #check WeylC19.finite_spectral_count_le_total
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
@@ -18,4 +19,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.principal_zero_unique
 #print axioms WeylC19.quantizedActionHessianCertificate
 #print axioms WeylC19.finite_labels_bijective
+#print axioms WeylC19.finite_spectral_count_is_action_gap
 #print axioms WeylC19.finite_spectral_count_le_total

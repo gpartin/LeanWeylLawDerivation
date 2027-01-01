@@ -28,7 +28,21 @@ not introduce an assumed dispersion operator. -/
 theorem quantizedActionHessianCertificate (L : ℕ) [NeZero L]
     (label : PeriodicCubicMomentum L) (position : UniformCell2)
     (component : Fin 2) (site : PeriodicCubicSite L)
-    (testAmplitude : ℂ) :=
+    (testAmplitude : ℂ) :
+    AnalyticHasDerivAt
+      (fun eps : ℝ =>
+        potentialFirstVariation 19
+          (uniformTransverseState 19 eps
+            (periodicModeField (periodicC19QuantizedMode L label) (position 0))
+            (periodicModeField (periodicC19QuantizedMode L label) (position 1)))
+          (periodicTransverseComponentDirection component
+            (periodicSingleSiteScalarDirection site testAmplitude))
+          (c19Bond (periodicC19Geometry L)))
+      (-uniformScalarRealPair
+        (periodicModeField (periodicC19QuantizedMode L label)
+          ((uniformVacuumModalAcceleration 19
+            (periodicQuantizedMomentum L label) position) component) site)
+        testAmplitude) 0 :=
   periodic_c19_action_hessian_mode_force
     (L := L) (momentum := periodicQuantizedMomentum L label)
     19 (by norm_num) (periodicC19QuantizedMode L label)
@@ -51,6 +65,24 @@ by its independent Fourier characters, as Weyl's law requires. -/
 def finiteSpectralCount (L : ℕ) [NeZero L] (threshold : ℝ) : ℕ :=
   (Finset.univ.filter fun label : PeriodicCubicMomentum L =>
     c19TransportSymbol (periodicQuantizedMomentum L label) ≤ threshold).card
+
+/-- The same count expressed using the squared rate of the finite action
+Hessian at the native vacuum, after subtracting its rest gap. -/
+def finiteActionGapCount (L : ℕ) [NeZero L] (threshold : ℝ) : ℕ :=
+  (Finset.univ.filter fun label : PeriodicCubicMomentum L =>
+    uniformVacuumModalSquare 19 (periodicQuantizedMomentum L label) - 19 ^ 2 ≤
+      threshold).card
+
+/-- The spectral predicate is exactly the action-derived gap predicate on
+each finite Fourier label, with no separate continuum operator inserted. -/
+theorem finite_spectral_count_is_action_gap (L : ℕ) [NeZero L]
+    (threshold : ℝ) :
+    finiteSpectralCount L threshold = finiteActionGapCount L threshold := by
+  unfold finiteSpectralCount finiteActionGapCount uniformVacuumModalSquare
+  congr 1
+  ext label
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor <;> intro h <;> nlinarith
 
 theorem finite_spectral_count_le_total (L : ℕ) [NeZero L]
     (threshold : ℝ) : finiteSpectralCount L threshold ≤ L ^ 3 := by

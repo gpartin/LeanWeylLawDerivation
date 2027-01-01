@@ -52,6 +52,9 @@ labels. The explicit quantized application of the older finite action-Hessian
 result passed hosted build and axiom audit at `258322c0561049e0e3fa25e428c26522d006d9db`;
 only standard Lean axioms were reported. This bridge
 reuses a proven provider and does not yet prove the Weyl counting limit.
+The next owner theorem identifies the finite threshold count with the
+action-derived squared-rate gap on every quantized Fourier label; it is a
+finite algebraic identification, not the refinement or Weyl asymptotic.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol` and
   `Huygens.occupied_fixed_scale_symbol`: comparison only. The prepared
