@@ -40,6 +40,8 @@ import LeanWeylLawDerivation
 #check WeylC19.integer_cube_momentum_band
 #check WeylC19.eventually_resolved_spacing
 #check WeylC19.fixed_threshold_count_eventually_of_cutoff
+#check WeylC19.exists_common_low_mode_cutoff
+#check WeylC19.fixed_threshold_count_eventually
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -79,3 +81,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.integer_cube_momentum_band
 #print axioms WeylC19.eventually_resolved_spacing
 #print axioms WeylC19.fixed_threshold_count_eventually_of_cutoff
+#print axioms WeylC19.exists_common_low_mode_cutoff
+#print axioms WeylC19.fixed_threshold_count_eventually

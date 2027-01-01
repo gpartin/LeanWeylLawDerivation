@@ -17,6 +17,7 @@ fourth-order spectral error falls below any positive fixed margin.
 namespace WeylC19
 
 open Filter
+open scoped Topology
 noncomputable section
 
 #check tendsto_const_div_atTop_nhds_zero_nat
@@ -90,9 +91,8 @@ theorem fixed_threshold_count_eventually_of_cutoff
   filter_upwards [eventually_resolved_spacing boxLength radius margin cutoff hmargin]
     with L hresolution
   intro hnonzero
-  letI : NeZero L := ⟨hnonzero⟩
   obtain ⟨hlarge, hsmall, herror⟩ := hresolution
-  apply fixed_threshold_count_eq_of_resolved L boxLength threshold radius
+  apply @fixed_threshold_count_eq_of_resolved L ⟨hnonzero⟩ boxLength threshold radius
     cutoff site hbox hradius hnativeCutoff hcomparisonCutoff hlarge
   · intro integerLabel hmem axis
     exact integer_cube_momentum_band boxLength cutoff hbox integerLabel hmem axis
