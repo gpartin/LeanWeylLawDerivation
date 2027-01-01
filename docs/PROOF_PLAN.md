@@ -34,14 +34,27 @@ target coefficient, or arbitrary cutoff.
   action-to-eigenvalue argument already exists on the older Core pin
   `0604380407f4bf6806e378802ae226bcc0826383`. Compare it rather than
   claiming a new action handoff. A direct import would mix Core revisions;
-  this owner currently imports only Core `8a93...`. The reverse-bond identity
-  in `LatticeEigenmode` is an attributed compatibility proof on the current
-  pin. The finite action Hessian application is still open here.
+  this owner imports Core `8a93...` and the older Dirac provider together;
+  their compatibility passed hosted Lean. The reverse-bond identity in
+  `LatticeEigenmode` is an attributed compatibility proof on the current pin.
+  The finite action Hessian application now compiles in `FiniteModeCount`.
 * The same Dirac revision's `FinitePeriodicFourierBasis.lean` already proves
   `periodic_quantized_add_char_injective`, `..._bijective`, and the complete
   complex Fourier basis on `(ZMod L)^3`. Stage 2 should reuse those exact
   declarations after pin reconciliation. The missing mathematical content is
   the low-energy count and its asymptotic, not Fourier completeness.
+
+Current isolated `research/dirac-provider-import` check: a direct pinned
+Dirac import while retaining Core `8a93...` passed hosted compilation at
+`a7c97e25dc3c873f0428bb0d3c6558c5ffb19792`. `FiniteModeCount.lean`
+applies the Dirac basis theorem and defines a threshold count on its distinct
+labels. The explicit quantized application of the older finite action-Hessian
+result passed hosted build and axiom audit at `258322c0561049e0e3fa25e428c26522d006d9db`;
+only standard Lean axioms were reported. This bridge
+reuses a proven provider and does not yet prove the Weyl counting limit.
+The next owner theorem identifies the finite threshold count with the
+action-derived squared-rate gap on every quantized Fourier label; it is a
+finite algebraic identification, not the refinement or Weyl asymptotic.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol` and
   `Huygens.occupied_fixed_scale_symbol`: comparison only. The prepared
@@ -79,7 +92,7 @@ volume need one operational clock/ruler convention before a physical claim.
    `484c4b543ce5b4212a4230008c60b6ff4a3d8133`. Reuse the already established Dirac finite periodic
    action-to-force result after reconciling its older Core pin; do not count
    the same proof as new mathematical content. The current owner-level
-   finite action Hessian application remains open.
+   finite action Hessian application passed hosted build and axiom audit.
 2. **Finite mode set.** Reuse and apply the Dirac finite Fourier basis after
    reconciling its Core pin. Prove the Weyl count is a predicate on those
    unique labels; do not re-prove completeness or count aliases twice.
