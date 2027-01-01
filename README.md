@@ -44,10 +44,22 @@ selects precisely the unit ball, and uses the verified ball-volume theorem.
 The hosted Lean 4.37.0 build and public theorem-axiom audit passed at
 `30db5c0b95dbd950664778657ec8663c23b9594d`.
 
-The ordered native Weyl limit, extension beyond integer-radius thresholds,
-and operational clock/ruler calibration remain open. Fixed-threshold
-convergence alone does not justify exchanging refinement and high-energy
-limits.
+The ordered native spatial Weyl gate now passes. Write
+`q = 12 * (2*pi/boxLength)^2`. For every accuracy, sufficiently large real
+radius `r`, and threshold `q*r^2` outside the continuum box spectrum,
+the full action-derived finite Fourier count at native threshold
+`(boxLength/L)^2 * q*r^2`, divided by `r^3`, approaches `4*pi/3` as
+the torus size `L` grows. A separate theorem proves that such off-spectrum
+radii occur arbitrarily far out. The real-radius comparison count and the
+ordered native statement passed hosted Lean 4.37.0 build and axiom audit at
+`edbb1f1b86d10fdf29eccb48c99e689d43892e3a`.
+
+This counts one scalar spatial Fourier character per integer label. It does
+not add polarization or internal-state multiplicity. The order of limits
+matters: lattice refinement is taken for each fixed radius before the
+high-radius comparison. A simultaneous high-energy/refinement window,
+an observer-built clock and ruler, and a measured-frequency Weyl law remain
+open. A single finite torus still has only finitely many modes.
 
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
 

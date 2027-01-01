@@ -67,12 +67,11 @@ theorem continuum_count_at_integer_radius (boxLength : ℝ)
       Nat.card (↑(unitIntegerBall ∩
         (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
           (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ))) : Type) := by
-  haveI : NeZero N := ⟨hN⟩
   rw [scaled_grid_count_eq_integer_labels N hN]
   unfold continuumSpectralCount
   congr 1
   ext label
-  exact box_stiffness_ball_iff boxLength hbox N label
+  exact @box_stiffness_ball_iff boxLength hbox N ⟨hN⟩ label
 
 /-- The full continuum C19 comparison count has the three-dimensional
 unit-ball coefficient along the increasing integer-radius thresholds. -/

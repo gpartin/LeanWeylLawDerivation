@@ -113,3 +113,27 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.box_stiffness_ball_iff
 #print axioms WeylC19.continuum_count_at_integer_radius
 #print axioms WeylC19.continuum_integer_radius_asymptotic
+#check WeylC19.half_integer_radius_avoids
+#check WeylC19.half_integer_radius_native_count_eventually
+#print axioms WeylC19.half_integer_radius_avoids
+#print axioms WeylC19.half_integer_radius_native_count_eventually
+#check WeylC19.unit_integer_ball_nested_scaling
+#check WeylC19.unit_integer_ball_real_grid_count_limit
+#print axioms WeylC19.unit_integer_ball_nested_scaling
+#print axioms WeylC19.unit_integer_ball_real_grid_count_limit
+#check WeylC19.real_grid_mem_iff
+#check WeylC19.real_scaled_grid_count_eq_integer_labels
+#print axioms WeylC19.real_grid_mem_iff
+#print axioms WeylC19.real_grid_point_injective
+#print axioms WeylC19.real_grid_point_mem
+#print axioms WeylC19.real_scaled_grid_eq_range
+#print axioms WeylC19.real_scaled_grid_count_eq_integer_labels
+#check WeylC19.continuum_real_radius_asymptotic
+#print axioms WeylC19.real_grid_point_ball_iff
+#print axioms WeylC19.real_box_stiffness_ball_iff
+#print axioms WeylC19.continuum_count_at_real_radius
+#print axioms WeylC19.continuum_real_radius_asymptotic
+#check WeylC19.ordered_native_spatial_weyl
+#print axioms WeylC19.ordered_native_spatial_weyl
+#check WeylC19.arbitrarily_large_off_spectrum_radius
+#print axioms WeylC19.arbitrarily_large_off_spectrum_radius
