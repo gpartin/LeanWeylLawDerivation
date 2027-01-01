@@ -22,3 +22,4 @@ import LeanWeylLawDerivation.QuadraticBallCount
 import LeanWeylLawDerivation.OffSpectrumThreshold
 import LeanWeylLawDerivation.RealRadiusCount
 import LeanWeylLawDerivation.RealGridLabels
+import LeanWeylLawDerivation.RealQuadraticCount

@@ -128,3 +128,8 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.real_grid_point_mem
 #print axioms WeylC19.real_scaled_grid_eq_range
 #print axioms WeylC19.real_scaled_grid_count_eq_integer_labels
+#check WeylC19.continuum_real_radius_asymptotic
+#print axioms WeylC19.real_grid_point_ball_iff
+#print axioms WeylC19.real_box_stiffness_ball_iff
+#print axioms WeylC19.continuum_count_at_real_radius
+#print axioms WeylC19.continuum_real_radius_asymptotic
