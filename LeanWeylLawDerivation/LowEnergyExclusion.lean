@@ -72,5 +72,18 @@ theorem low_energy_principal_axis (k : LatticeMomentum) (axis : Fin 3)
     8 / Real.pi ^ 2 * (k axis) ^ 2 ≤ threshold :=
   (principal_axis_bound k axis hprincipal).trans henergy
 
+/-- Within the principal chart there is no second zero hidden at the
+Brillouin boundary. This is a necessary, but not sufficient, counting gate. -/
+theorem principal_zero_unique (k : LatticeMomentum)
+    (hprincipal : ∀ axis, |k axis| ≤ Real.pi)
+    (hzero : c19TransportSymbol k = 0) :
+    k = fun _ => 0 := by
+  funext axis
+  have h := principal_axis_bound k axis (hprincipal axis)
+  rw [hzero] at h
+  have hp : 0 < (8 : ℝ) / Real.pi ^ 2 := by positivity
+  have hsq : (k axis) ^ 2 = 0 := by nlinarith [sq_nonneg (k axis)]
+  nlinarith
+
 end
 end WeylC19

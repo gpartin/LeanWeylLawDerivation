@@ -73,6 +73,9 @@ operational clock/ruler convention before a physical claim.
 3. **Low-energy comparison.** Derive the scaled quadratic symbol and a
    uniform error on bounded physical momenta. Prove a global lower bound that
    excludes high Brillouin-zone modes from a fixed low-frequency count.
+   The current research branch has a hosted-compiled positive-face bound and
+   principal-coordinate quadratic bound; zero uniqueness and the final
+   scaled finite-torus exclusion are still under audit.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
    eigenvalues, prove the native count eventually equals the continuum box
    count. At thresholds, state and prove the appropriate one-sided bounds.
