@@ -55,7 +55,7 @@ theorem box_stiffness_ball_iff (boxLength : ℝ) (hbox : 0 < boxLength)
         ((label 1 : ℤ) : ℝ) ^ 2 +
         ((label 2 : ℤ) : ℝ) ^ 2) ≤
       (12 * (2 * Real.pi / boxLength) ^ 2) * (N : ℝ) ^ 2 ↔ _
-  exact (mul_le_mul_iff_of_pos_left hq).symm
+  exact (mul_le_mul_iff_of_pos_left hq)
 
 /-- At integer radius, the full comparison spectral count is precisely the
 count of points in the scaled unit grid, with the C19 coefficient inherited
@@ -67,7 +67,7 @@ theorem continuum_count_at_integer_radius (boxLength : ℝ)
       Nat.card (↑(unitIntegerBall ∩
         (N : ℝ)⁻¹ • (↑(Submodule.span ℤ
           (Set.range (Pi.basisFun ℝ (Fin 3)))) : Set (Fin 3 → ℝ))) : Type) := by
-  letI : NeZero N := ⟨hN⟩
+  haveI : NeZero N := ⟨hN⟩
   rw [scaled_grid_count_eq_integer_labels N hN]
   unfold continuumSpectralCount
   congr 1
