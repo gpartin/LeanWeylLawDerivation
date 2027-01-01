@@ -51,5 +51,56 @@ theorem signed_periodic_principal (L : ℕ) [NeZero L]
       mul_le_mul_of_nonneg_left habs htwoPi.le
     _ = Real.pi * L := by ring
 
+/-- The reciprocal-lattice turn that changes the usual residue chart into
+Mathlib's signed representative, independently in each cube axis. -/
+def signedRepresentativeTurns (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) : Fin 3 → ℤ :=
+  fun axis => if (label axis).val ≤ L / 2 then 0 else -1
+
+/-- Signed and nonnegative charts of the same periodic Fourier label differ
+only by integral reciprocal-lattice turns. -/
+theorem signed_momentum_is_reciprocal_shift (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) :
+    signedPeriodicMomentum L label =
+      reciprocalShift (periodicQuantizedMomentum L label)
+        (signedRepresentativeTurns L label) := by
+  funext axis
+  change 2 * Real.pi * ((label axis).valMinAbs : ℝ) / L =
+    2 * Real.pi * ((label axis).val : ℝ) / L +
+      ((if (label axis).val ≤ L / 2 then 0 else -1 : ℤ) : ℝ) *
+        (2 * Real.pi)
+  rw [ZMod.valMinAbs_def_pos]
+  by_cases h : (label axis).val ≤ L / 2
+  · simp [h]
+  · have hL : (L : ℝ) ≠ 0 := by
+      exact_mod_cast (NeZero.ne L)
+    simp [h]
+    push_cast
+    field_simp
+    ring
+
+/-- Each finite Fourier label has the same exact C19 stiffness in its signed
+principal chart and its original nonnegative residue chart. -/
+theorem finite_signed_symbol_eq (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) :
+    c19TransportSymbol (signedPeriodicMomentum L label) =
+      c19TransportSymbol (periodicQuantizedMomentum L label) := by
+  rw [signed_momentum_is_reciprocal_shift]
+  exact c19_symbol_reciprocal_periodic _ _
+
+/-- An action-derived low-stiffness finite Fourier label must lie near zero
+in each signed momentum coordinate. This rules out a distant Brillouin-zone
+mode imitating a fixed low-frequency mode. -/
+theorem finite_low_energy_signed_axis (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) (axis : Fin 3)
+    (threshold : ℝ)
+    (henergy : c19TransportSymbol (periodicQuantizedMomentum L label) ≤
+      threshold) :
+    8 / Real.pi ^ 2 * (signedPeriodicMomentum L label axis) ^ 2 ≤
+      threshold := by
+  apply low_energy_principal_axis (signedPeriodicMomentum L label) axis
+    threshold (signed_periodic_principal L label axis)
+  rwa [finite_signed_symbol_eq]
+
 end
 end WeylC19

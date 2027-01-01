@@ -109,8 +109,11 @@ volume need one operational clock/ruler convention before a physical claim.
    Reciprocal-lattice periodicity of the exact C19 symbol passed hosted Lean
    at `a12e0e65d14c186e00d507b8e09ed5547e01ae69`. A new isolated stage
    uses Mathlib's `ZMod.valMinAbs` to put each finite label in the principal
-   momentum chart; its hosted audit is pending. The periodicity theorem and
-   the signed chart still need a compiled equality for each finite label.
+   momentum chart; the principal-chart bound passed hosted Lean at
+   `f3bc006707909bf8d5fe1df80f51c9f1407b20c8`. The same research branch now
+   contains a proposed exact equality of each finite label's signed and
+   nonnegative-chart symbols, followed by the finite low-energy axis bound.
+   Those further theorems also require hosted compilation and audit.
    The final scaled finite-torus exclusion and exact fixed-threshold count
    remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
