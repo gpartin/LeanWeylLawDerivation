@@ -6,3 +6,4 @@ import LeanWeylLawDerivation.FiniteZeroMode
 import LeanWeylLawDerivation.PeriodicSymbol
 import LeanWeylLawDerivation.SignedPeriodicMomentum
 import LeanWeylLawDerivation.FiniteFixedBox
+import LeanWeylLawDerivation.FixedIntegerLabels
