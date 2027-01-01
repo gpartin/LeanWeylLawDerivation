@@ -28,7 +28,7 @@ theorem real_grid_mem_iff (r : ℝ) (hr : r ≠ 0)
   change r • point ∈ Submodule.span ℤ
       (Set.range (Pi.basisFun ℝ (Fin 3))) ↔ _
   rw [Module.Basis.mem_span_iff_repr_mem]
-  simp_rw [Pi.basisFun_repr, smul_eq_mul]
+  simp only [Pi.basisFun_repr, Pi.smul_apply, smul_eq_mul]
 
 /-- Map one integer triple to its real-grid point. -/
 def realGridPoint (r : ℝ) (label : Fin 3 → ℤ) : Fin 3 → ℝ :=
