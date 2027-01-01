@@ -201,6 +201,14 @@ volume need one operational clock/ruler convention before a physical claim.
 5. **Three-dimensional count.** Prove the integer-lattice-point asymptotic
    with the sphere-volume coefficient. An imported geometric theorem is fine
    if its dimension, multiplicity, and normalization are verified in Lean.
+   Candidate providers at pinned Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`:
+   `tendsto_card_div_pow_atTop_volume` for the canonical integer grid,
+   `PiLp.volume_preserving_toLp` for the coordinate/Euclidean transfer, and
+   `EuclideanSpace.volume_closedBall_fin_three` for the exact `4π/3` volume.
+   The missing implication is a compiled specialization to the entire
+   C19 integer-label sublevel set. Check boundedness, null frontier,
+   multiplicity one, and the factor `12 * (2π/boxLength)^2` before a Weyl
+   coefficient claim. No new action coefficient is permitted.
 6. **Spatial Weyl law.** Combine the two limits and state the formula for the
    gap-subtracted spatial stiffness. If possible, strengthen to a simultaneous
    window where lattice spacing times square-root threshold tends to zero.

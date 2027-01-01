@@ -42,6 +42,7 @@ import LeanWeylLawDerivation
 #check WeylC19.fixed_threshold_count_eventually_of_cutoff
 #check WeylC19.exists_common_low_mode_cutoff
 #check WeylC19.fixed_threshold_count_eventually
+#check WeylC19.unit_integer_ball_volume
 
 #print axioms WeylC19.native_mode_bond_energy_eq_symbol
 #print axioms WeylC19.fixed_scale_native_mode_energy
@@ -83,3 +84,4 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.fixed_threshold_count_eventually_of_cutoff
 #print axioms WeylC19.exists_common_low_mode_cutoff
 #print axioms WeylC19.fixed_threshold_count_eventually
+#print axioms WeylC19.unit_integer_ball_volume
