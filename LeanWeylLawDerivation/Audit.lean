@@ -135,3 +135,5 @@ import LeanWeylLawDerivation
 #print axioms WeylC19.continuum_real_radius_asymptotic
 #check WeylC19.ordered_native_spatial_weyl
 #print axioms WeylC19.ordered_native_spatial_weyl
+#check WeylC19.arbitrarily_large_off_spectrum_radius
+#print axioms WeylC19.arbitrarily_large_off_spectrum_radius

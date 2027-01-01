@@ -20,6 +20,28 @@ open Filter Metric
 open scoped Topology
 noncomputable section
 
+/-- There are off-spectrum radii arbitrarily far out. Choosing the square
+root of a half-integer squared radius supplies an explicit witness; this
+prevents the ordered high-radius statement from being vacuous. -/
+theorem arbitrarily_large_off_spectrum_radius
+    (boxLength : ℝ) (hbox : 0 < boxLength) (R : ℝ) :
+    ∃ r : ℝ, R < r ∧
+      ∀ label : Fin 3 → ℤ,
+        integerBoxStiffness boxLength label ≠
+          (12 * (2 * Real.pi / boxLength) ^ 2) * r ^ 2 := by
+  obtain ⟨N, hN⟩ := exists_nat_gt R
+  let r : ℝ := Real.sqrt ((N : ℝ) ^ 2 + 1 / 2)
+  have hradicand : 0 ≤ (N : ℝ) ^ 2 + 1 / 2 := by positivity
+  have hrsq : r ^ 2 = (N : ℝ) ^ 2 + 1 / 2 :=
+    Real.sq_sqrt hradicand
+  have hrnonneg : 0 ≤ r := Real.sqrt_nonneg _
+  have hNnonneg : (0 : ℝ) ≤ N := Nat.cast_nonneg _
+  have hNr : (N : ℝ) < r := by nlinarith
+  refine ⟨r, hN.trans hNr, ?_⟩
+  intro label
+  rw [hrsq]
+  exact half_integer_radius_avoids boxLength hbox N label
+
 /-- After choosing a sufficiently large spectral radius, every off-spectrum
 threshold at that radius has the three-dimensional Weyl coefficient on all
 sufficiently fine native C19 tori. The required torus size may depend on
