@@ -106,9 +106,11 @@ volume need one operational clock/ruler convention before a physical claim.
    zero without assuming a principal chart. `finite_symbol_zero_label`
    passed hosted Lean and axiom audit at `1e06783430c47d2bf91d6fcabb1e41527ab15a42`.
    The exact zero-gap count passed at `fd9c3eb7f03cb6404bcf922b9b6f5734b263aba6`.
-   An isolated research stage now proves reciprocal-lattice periodicity of
-   the exact C19 symbol so finite labels can later use signed principal
-   representatives. Its hosted audit is pending.
+   Reciprocal-lattice periodicity of the exact C19 symbol passed hosted Lean
+   at `a12e0e65d14c186e00d507b8e09ed5547e01ae69`. A new isolated stage
+   uses Mathlib's `ZMod.valMinAbs` to put each finite label in the principal
+   momentum chart; its hosted audit is pending. The periodicity theorem and
+   the signed chart still need a compiled equality for each finite label.
    The final scaled finite-torus exclusion and exact fixed-threshold count
    remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
