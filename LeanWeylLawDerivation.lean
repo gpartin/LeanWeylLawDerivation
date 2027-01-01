@@ -11,3 +11,5 @@ import LeanWeylLawDerivation.FiniteSignedCount
 import LeanWeylLawDerivation.ThresholdDecision
 import LeanWeylLawDerivation.UniformLowModes
 import LeanWeylLawDerivation.ThresholdMargin
+import LeanWeylLawDerivation.FiniteLabelEquiv
+import LeanWeylLawDerivation.ContinuumCount

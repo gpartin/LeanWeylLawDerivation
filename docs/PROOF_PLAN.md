@@ -137,6 +137,11 @@ volume need one operational clock/ruler convention before a physical claim.
    `2dfe011bf3fe5bf5cc4331cfd2dbce02a30a3ebb`; the continuum support
    lemma is the next research check. Passing either support lemma alone
    does not establish the eventual count equality.
+   The continuum-support and finite positive-margin lemmas passed hosted
+   Lean with standard-axiom audit at `27a754d692c97ba2296edc505b958d48f66655bb`.
+   Next compile both inverse signed-label maps and the full comparison
+   `Set.ncard` bridge, then connect the native and comparison predicates
+   uniformly on this common finite cube.
    The next missing implication is stabilization of each fixed integer label
    as a signed `ZMod L` representative when `L` grows. Reuse pinned Mathlib
    `ZMod.valMinAbs_spec` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`),
