@@ -7,3 +7,4 @@ import LeanWeylLawDerivation.PeriodicSymbol
 import LeanWeylLawDerivation.SignedPeriodicMomentum
 import LeanWeylLawDerivation.FiniteFixedBox
 import LeanWeylLawDerivation.FixedIntegerLabels
+import LeanWeylLawDerivation.FiniteSignedCount
