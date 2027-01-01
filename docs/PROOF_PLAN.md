@@ -114,7 +114,9 @@ volume need one operational clock/ruler convention before a physical claim.
    proves exact equality of each finite label's signed and nonnegative-chart
    symbols and the finite low-energy axis bound. Both passed hosted Lean and
    axiom audit at `5113184a5d9072e2b4090e9afe5c5620efc613fe`; a linter
-   cleanup is being rechecked before promotion.
+   cleanup is being rechecked before promotion. The next quantitative theorem
+   proposes a fixed-box integer-label bound independent of lattice refinement;
+   it must pass a separate hosted build and audit.
    The final scaled finite-torus exclusion and exact fixed-threshold count
    remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum

@@ -101,5 +101,35 @@ theorem finite_low_energy_signed_axis (L : ℕ) [NeZero L]
     threshold (signed_periodic_principal L label axis)
   rwa [finite_signed_symbol_eq]
 
+/-- At a fixed box length and fixed scaled-stiffness threshold, every
+low-energy signed integer label is bounded independently of the number of
+lattice sites. This is the uniform finite-torus exclusion required before
+comparing the native and continuum counts. -/
+theorem finite_fixed_box_integer_bound (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) (axis : Fin 3)
+    (boxLength threshold : ℝ)
+    (henergy : c19TransportSymbol (periodicQuantizedMomentum L label) ≤
+      (boxLength / L) ^ 2 * threshold) :
+    32 * (((label axis).valMinAbs : ℝ) ^ 2) ≤
+      boxLength ^ 2 * threshold := by
+  have h := finite_low_energy_signed_axis L label axis
+    ((boxLength / L) ^ 2 * threshold) henergy
+  have hL : (L : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne L)
+  have hLpos : (0 : ℝ) < L := by exact_mod_cast (NeZero.pos L)
+  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  have hleft :
+      8 / Real.pi ^ 2 * (signedPeriodicMomentum L label axis) ^ 2 =
+        32 * (((label axis).valMinAbs : ℝ) ^ 2) / (L : ℝ) ^ 2 := by
+    unfold signedPeriodicMomentum
+    field_simp [hpi, hL]
+    ring
+  have hright :
+      (boxLength / L) ^ 2 * threshold =
+        boxLength ^ 2 * threshold / (L : ℝ) ^ 2 := by
+    field_simp [hL]
+    ring
+  rw [hleft, hright] at h
+  exact (div_le_div_iff_of_pos_right (sq_pos_of_pos hLpos)).mp h
+
 end
 end WeylC19
