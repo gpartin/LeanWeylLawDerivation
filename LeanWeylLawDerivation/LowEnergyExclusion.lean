@@ -1,5 +1,7 @@
-import LeanWeylLawDerivation.NativeSpectrum
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import LeanWeylLawDerivation.NativeSpectrum
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # Low-energy C19 modes cannot hide at the lattice cutoff
@@ -8,6 +10,8 @@ The positive face-bond summands of the exact C19 symbol bound every principal
 momentum coordinate. This is a necessary global estimate for a Weyl count:
 the local Taylor expansion alone cannot exclude remote Brillouin modes.
 -/
+
+@[expose] public section
 
 namespace WeylC19
 
@@ -36,11 +40,13 @@ theorem face_symbol_lower (k : LatticeMomentum) (axis : Fin 3) :
           Complex.normSq (1 - c19Character k (positiveFace axis)) ≤
         c19TransportSymbol k := by
     unfold c19TransportSymbol
-    apply Finset.single_le_sum
-    · intro d _
-      exact mul_nonneg (le_of_lt (c19_weight_positive d))
-        (Complex.normSq_nonneg _)
-    · exact Finset.mem_univ _
+    exact Finset.single_le_sum
+      (s := Finset.univ)
+      (f := fun d : C19Neighbor => c19Weight d *
+        Complex.normSq (1 - c19Character k d))
+      (fun d _ => mul_nonneg (le_of_lt (c19_weight_positive d))
+        (Complex.normSq_nonneg _))
+      (Finset.mem_univ _)
   rw [positive_face_weight, c19Character,
     normSq_one_sub_exp_I, positive_face_phase] at hterm
   nlinarith
