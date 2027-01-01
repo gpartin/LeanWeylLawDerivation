@@ -52,5 +52,44 @@ theorem finite_symbol_zero_label (L : ℕ) [NeZero L]
   apply ZMod.injective_stdAddChar
   simpa using hstd
 
+/-- The zero periodic label has zero exact native stiffness. -/
+theorem finite_zero_label_symbol (L : ℕ) [NeZero L] :
+    c19TransportSymbol
+      (periodicQuantizedMomentum L (0 : PeriodicCubicMomentum L)) = 0 := by
+  have hmomentum :
+      periodicQuantizedMomentum L (0 : PeriodicCubicMomentum L) =
+        (fun _ => 0) := by
+    funext axis
+    simp [periodicQuantizedMomentum]
+  rw [hmomentum]
+  exact c19_transport_symbol_zero
+
+/-- The finite action-derived gap has exactly one scalar Fourier zero.
+The count is by distinct characters, even when other eigenvalues are
+degenerate. -/
+theorem finite_zero_gap_count (L : ℕ) [NeZero L] :
+    finiteSpectralCount L 0 = 1 := by
+  have hpredicate (label : PeriodicCubicMomentum L) :
+      c19TransportSymbol (periodicQuantizedMomentum L label) ≤ 0 ↔
+        label = 0 := by
+    constructor
+    · intro h
+      exact finite_symbol_zero_label L label
+        (le_antisymm h (c19_transport_symbol_nonnegative _))
+    · intro h
+      subst label
+      exact le_of_eq (finite_zero_label_symbol L)
+  have hfilter :
+      (Finset.univ.filter fun label : PeriodicCubicMomentum L =>
+        c19TransportSymbol (periodicQuantizedMomentum L label) ≤ 0) =
+          {0} := by
+    ext label
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_singleton]
+    exact hpredicate label
+  unfold finiteSpectralCount
+  rw [hfilter]
+  simp
+
 end
 end WeylC19

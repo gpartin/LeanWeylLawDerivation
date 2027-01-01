@@ -103,7 +103,9 @@ volume need one operational clock/ruler convention before a physical claim.
    and unique-principal-zero bounds from PR #2. Their axiom audit reports only
    standard Lean axioms. The next isolated proof applies the Dirac positive
    bond result to the complete finite Fourier basis to rule out aliases at
-   zero without assuming a principal chart. Its hosted audit is pending.
+   zero without assuming a principal chart. `finite_symbol_zero_label`
+   passed hosted Lean and axiom audit at `1e06783430c47d2bf91d6fcabb1e41527ab15a42`.
+   The exact zero-gap count is the immediate next audited consequence.
    The final scaled finite-torus exclusion and exact fixed-threshold count
    remain open.
 4. **Fixed-threshold refinement.** For thresholds away from continuum
