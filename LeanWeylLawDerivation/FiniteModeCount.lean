@@ -22,6 +22,18 @@ noncomputable section
 #check LeanDirac.periodic_c19_action_hessian_mode_force
 #check LeanDirac.periodic_quantized_add_char_bijective
 
+/-- Compiled action-Hessian application for a quantized periodic character at
+the V3.7 vacuum radius. This reuses the earlier Dirac certificate; it does
+not introduce an assumed dispersion operator. -/
+def quantizedActionHessianCertificate (L : ℕ) [NeZero L]
+    (label : PeriodicCubicMomentum L) (position : UniformCell2)
+    (component : Fin 2) (site : PeriodicCubicSite L)
+    (testAmplitude : ℂ) :=
+  periodic_c19_action_hessian_mode_force
+    (L := L) (momentum := periodicQuantizedMomentum L label)
+    19 (by norm_num) (periodicC19QuantizedMode L label)
+    position component site testAmplitude
+
 /-- The selected mode labels cover the complete finite periodic Fourier basis
 exactly once. This is an application of Dirac's earlier basis theorem. -/
 theorem finite_labels_bijective (L : ℕ) [NeZero L] :

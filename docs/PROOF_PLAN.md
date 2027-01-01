@@ -43,13 +43,13 @@ target coefficient, or arbitrary cutoff.
   declarations after pin reconciliation. The missing mathematical content is
   the low-energy count and its asymptotic, not Fourier completeness.
 
-Current isolated `research/dirac-provider-import` check: try a direct pinned
-Dirac import while retaining Core `8a93...`. `FiniteModeCount.lean` applies the
-Dirac basis theorem and defines a threshold count on its distinct labels.
-This branch is diagnostic until hosted Lean proves that the older Dirac pin
-builds against the current Core pin. If dependency resolution refuses the
-combination, do not silently downgrade Core or copy the Dirac proof; record
-the exact conflict and choose a reviewed compatibility route.
+Current isolated `research/dirac-provider-import` check: a direct pinned
+Dirac import while retaining Core `8a93...` passed hosted compilation at
+`a7c97e25dc3c873f0428bb0d3c6558c5ffb19792`. `FiniteModeCount.lean`
+applies the Dirac basis theorem and defines a threshold count on its distinct
+labels. The branch now also compiles an explicit quantized application of the
+older finite action-Hessian result; its axiom audit is pending. This bridge
+reuses a proven provider and does not yet prove the Weyl counting limit.
 * LeanHuygensDerivation `de0f7262b2c1aba79ab50e8687f7a076ecc31024`,
   `Huygens.fixed_scale_spatial_symbol` and
   `Huygens.occupied_fixed_scale_symbol`: comparison only. The prepared
