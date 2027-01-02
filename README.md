@@ -11,7 +11,7 @@ spatial symbol and its quadratic limit. The counting coefficient and the
 three-dimensional exponent must follow from that symbol and the actual
 Fourier-mode index set; neither is an input to the proof.
 
-This is research in progress. A fixed lattice has finitely many modes and
+Broader physical and limit questions remain in progress. A fixed lattice has finitely many modes and
 does **not** satisfy an unbounded-frequency Weyl law. The proof must refine
 the lattice at fixed measured box size before taking the high-frequency
 counting limit. It does not assert a photon count or a nonlinear interacting
@@ -62,5 +62,13 @@ an observer-built clock and ruler, and a measured-frequency Weyl law remain
 open. A single finite torus still has only finitely many modes.
 
 See [proof plan](docs/PROOF_PLAN.md) for stages and pass gates.
+
+The ordered spatial result is now accepted into [LeanPool #1829](https://github.com/LeanPool/lean-pool/pull/1829), merged January 1, 2027 (UTC), at the [immutable accepted revision](https://github.com/LeanPool/lean-pool/tree/4d9cba1b7e6f082ce5ce293294c238dc36e7ff8e/LeanPool/C19WeylLaw). The exact owner main [13063629](https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572) passed its [hosted Lean verification](https://github.com/gpartin/LeanWeylLawDerivation/actions/runs/53206750577). The accepted formalization uses the existing ordered proof: choose a sufficiently large off-spectrum radius, then refine at that fixed radius and box length. It is not a simultaneous or fixed-grid frequency law, photon count, physical validation, or journal peer review.
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25885357) and [concept DOI](https://doi.org/10.5281/zenodo.25885356).
+- [Manuscript archive](paper/README.md): exact PDF, LaTeX, public record receipt, and manuscript license.
+- The preprint documents the accepted mathematical scope of the ordered spatial count and its arbitrarily large off-spectrum radius witness.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)

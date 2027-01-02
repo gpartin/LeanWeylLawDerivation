@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the software or the associated published preprint."
+title: LeanWeylLawDerivation
+type: software
+authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: https://orcid.org/0009-0004-0327-6528
+    affiliation: Emergent Physics Lab
+repository-code: https://github.com/gpartin/LeanWeylLawDerivation
+license: MIT
+preferred-citation:
+  type: article
+  title: An ordered spatial Weyl law for an action-derived reciprocal two-field lattice
+  authors:
+    - family-names: Partin
+      given-names: Greg D.
+      orcid: https://orcid.org/0009-0004-0327-6528
+      affiliation: Emergent Physics Lab
+  year: 2027
+  date-published: 2027-01-01
+  version: "1.0"
+  doi: 10.5281/zenodo.25885357
+  url: https://doi.org/10.5281/zenodo.25885357
+  publisher:
+    name: Zenodo

@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal,pdftitle={An ordered spatial Weyl law for an action-derived reciprocal two-field lattice},pdfauthor={Greg D. Partin}}
+\setlength{\emergencystretch}{4em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{\textbf{An ordered spatial Weyl law for an action-derived reciprocal two-field lattice}\\[4pt]\large Complete mode counting and ordered refinement in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{center}\small\color{labteal}\fbox{\textbf{FORMAL PREPRINT --- LeanPool accepted}}\end{center}
+\begin{abstract}
+We establish an ordered three-dimensional spectral mode-counting law for the vacuum transverse tangent of a reciprocal two-field cubic lattice action. Starting with its exact weighted spatial stiffness, we count the distinct scalar Fourier characters on a finite periodic torus. At fixed declared box length, the complete lattice count eventually equals the corresponding integer-box count at every threshold separated from the continuum comparison spectrum. A geometric counting theorem then supplies the unit-ball coefficient $4\pi/3$. With box length $b>0$, lattice size $L$, spacing $h=b/L$ and $q=12(2\pi/b)^2$, the number of native scalar labels with stiffness at most $h^2qr^2$, divided by $r^3$, approaches $4\pi/3$ when a sufficiently large off-spectrum radius is chosen first and $L$ is subsequently taken sufficiently large. The coefficient $12$ is inherited from the action's stencil moment, not inserted as a continuum hypothesis. The result is formalized in Lean 4.37.0 using pinned provider proofs and Mathlib's independent geometric counting theorem. It is a coordinate-lattice spectral theorem: it neither asserts a joint high-frequency/refinement limit nor a measured-frequency law for photons, polarizations or interacting matter.
+\end{abstract}
+\noindent\textbf{Keywords:} Weyl asymptotic; spectral counting; periodic Fourier modes; formal verification; reciprocal two-field action.
+
+\section{Native spectral variable}
+The unchanged canonical reciprocal action uses two complex three-component fields on a cubic lattice. In its 19-point stencil, six face neighbors carry weight $2$ and twelve edge neighbors weight $1$. For a displacement $d$ with weight $w_d$, the native transport symbol on a momentum $k\in\R^3$ is
+\begin{equation}
+\lambda(k)=\sum_d w_d\lvert 1-e^{i k\cdot d}\rvert^2.
+\label{eq:symbol}
+\end{equation}
+The selected vacuum transverse linearization of the canonical V3.7 action gives the modal squared rate
+\begin{equation}
+\Omega^2(k)=19^2+\lambda(k).
+\label{eq:gap}
+\end{equation}
+This is the action Hessian on the chosen vacuum background, not a replacement of the interacting nonlinear equations by a continuum model. The counting variable is the gap-subtracted spatial part $\lambda$, not $\Omega$ or its full square.
+
+The normalized native bond energy for a unit plane-wave character equals Eq.~\eqref{eq:symbol}; the scalar native difference operator has the same character as an eigenfield with eigenvalue $\lambda$ after the factor $2$ in the native spatial operator. The existing Core proof supplies the second moment and remainder,
+\[
+\lambda(k)=12\sum_{j=1}^3 k_j^2+\mathcal R(k).
+\]
+In the verified fixed-scale band, for $a\geq0$, $h>0$, $|k_j|\leq a$ and $2ha\leq1$, this yields
+\begin{equation}
+\left|\frac{\lambda(hk)}{h^2}-12\sum_{j=1}^3k_j^2\right|
+\leq40h^2a^4 .
+\label{eq:error}
+\end{equation}
+Here $h$ denotes spatial spacing, not the time step. It is fixed by an explicitly declared box convention. No independent operational clock or ruler is assumed to have emerged from the fields.
+
+\section{Complete finite count and comparison spectrum}
+For each positive integer $L$, the periodic spatial sites and Fourier labels lie in $(\Z/L\Z)^3$. The complete finite Fourier basis is reused from the existing Dirac provider. Write $k_L(\ell)$ for the real momentum chart of a label $\ell$; one may take $k_L(\ell)_j=2\pi\ell_j/L$ for the standard representatives. Each scalar character contributes exactly one label. Define
+\begin{equation}
+N_L(s)=\#\{\ell\in(\Z/L\Z)^3:\lambda(k_L(\ell))\leq s\}.
+\end{equation}
+The finite count is the literal vacuum action-Hessian gap count. For every $L>0$, $N_L(s)\leq L^3$ and $N_L(0)=1$: the unique zero-stiffness mode has $\ell=0$. Distinct characters with equal eigenvalues are counted individually, without artificial polarization or other internal-state multiplicities.
+
+Fix a coordinate box length $b>0$ and set
+\[
+h=\frac bL,\qquad q=12\left(\frac{2\pi}{b}\right)^2 .
+\]
+For signed integer labels $n\in\Z^3$, the limiting comparison stiffness is $q|n|^2$. Define the full reference count
+\begin{equation}
+C_b(E)=\#\{n\in\Z^3:q|n|^2\leq E\}.
+\end{equation}
+Reciprocal periodicity and principal-coordinate bounds provide signed representatives for every finite label. At fixed $E$, both the native low-energy labels and integer comparison labels lie within a bounded integer cube independent of $L$. The proof derives this common cutoff, rather than manually discarding high labels. On that cube the signed label maps are inverse for sufficiently large $L$. Equation~\eqref{eq:error} then makes the threshold predicates agree uniformly once the error is smaller than the positive distance between $E$ and every relevant comparison eigenvalue.
+
+The resulting fixed-threshold theorem is
+\begin{equation}
+\boxed{\quad N_L\big((b/L)^2E\big)=C_b(E)
+\quad\text{for all sufficiently large }L,\quad}
+\label{eq:fixed}
+\end{equation}
+under the explicit separation hypothesis $E\ne q|n|^2$ for every $n\in\Z^3$. Neither side is a truncated count. Equality at thresholds exactly on the comparison spectrum is not claimed.
+
+\clearpage
+\section{Ordered asymptotic and geometric coefficient}
+For $r>0$, $C_b(qr^2)$ counts integer triples in the closed Euclidean ball of radius $r$. The formal integer-label map identifies this entire set bijectively with points of Mathlib's canonical scaled integer grid in the closed unit ball. The ball is compact, measurable, and has null frontier. The imported geometric lattice-point theorem and three-dimensional ball volume yield
+\begin{equation}
+\lim_{r\to\infty}\frac{C_b(qr^2)}{r^3}=\frac{4\pi}{3}.
+\label{eq:geometric}
+\end{equation}
+This geometric factor is independently established in Mathlib \cite{Grid,Volume}. The contribution here is the complete-set identification and order of the native limit, together with its derived $q$.
+
+Combining Eq.~\eqref{eq:fixed} with Eq.~\eqref{eq:geometric} gives the principal formal theorem. In ordinary quantifiers, for every $\varepsilon>0$ there exists $R$ such that for every $r\geq R$ satisfying
+\[
+\forall n\in\Z^3,\qquad qr^2\ne q|n|^2,
+\]
+there is a refinement threshold $L_0(r,\varepsilon,b)$ for which every integer $L\geq L_0$, $L>0$, satisfies
+\begin{equation}
+\boxed{\left|\frac{N_L((b/L)^2qr^2)}{r^3}-\frac{4\pi}{3}\right|<\varepsilon.}
+\label{eq:weyl}
+\end{equation}
+The order is essential: first choose an adequately large off-spectrum radius, then refine the lattice as required for that radius. A separate theorem proves that such radii exist arbitrarily far out. Taking $r^2=N^2+1/2$ for sufficiently large $N\in\N$ works because a half-integer cannot equal an integer sum of three squares. The quantifier restriction is thus nonvacuous.
+
+By algebraic rescaling of the proved comparison limit, not by a separate mechanized endpoint in this manuscript,
+\[
+\lim_{E\to\infty}\frac{C_b(E)}{E^{3/2}}
+=\frac{b^3}{6\pi^2\,12^{3/2}}.
+\]
+The native interpretation of this coefficient is limited to Eq.~\eqref{eq:weyl}. The exponent and geometric ball factor are consequences of three-dimensional counting. The action enters through its derived quadratic stiffness and the rigorous comparison of complete spectra. This is recovery of the classical leading counting form, not a claim to a newly discovered general Weyl theorem.
+
+\section{Formal evidence and reproducibility}
+The exact owner revision is \href{https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572}{\texttt{13063629}}. The toolchain is Lean 4.37.0. The locked provider revisions are C19Core \href{https://github.com/gpartin/C19Core/tree/8a93eee2bf11813d8aabc2bec2dac035f96df7a2}{\texttt{8a93eee}} and LeanDiracDerivation \href{https://github.com/gpartin/LeanDiracDerivation/tree/2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2}{\texttt{2f6c5c4}}, with Mathlib \texttt{b19a33d}; the full immutable revisions are in the linked lockfile. The \href{https://github.com/gpartin/LeanWeylLawDerivation/actions/runs/53206750577}{exact hosted owner main verification} completed successfully on January 1, 2027. The theorem audit reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+Selected declarations in namespace \texttt{WeylC19}:
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.66\linewidth}@{}}
+\toprule
+Result & Declaration\\\midrule
+Native action gap & \href{https://github.com/gpartin/LeanWeylLawDerivation/blob/13063629696e6d0a0c5f9f018037ecb3d1456572/LeanWeylLawDerivation/FiniteModeCount.lean}{\texttt{finite\_spectral\_count\_is\_action\_gap}}\\
+One zero label & \texttt{finite\_zero\_gap\_count}\\
+Complete comparison & \href{https://github.com/gpartin/LeanWeylLawDerivation/blob/13063629696e6d0a0c5f9f018037ecb3d1456572/LeanWeylLawDerivation/CutoffExistence.lean}{\texttt{fixed\_threshold\_count\_eventually}}\\
+Nonvacuity & \texttt{arbitrarily\_large\_off\_spectrum\_radius}\\
+Ordered law & \href{https://github.com/gpartin/LeanWeylLawDerivation/blob/13063629696e6d0a0c5f9f018037ecb3d1456572/LeanWeylLawDerivation/OrderedWeyl.lean}{\texttt{ordered\_native\_spatial\_weyl}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The previous action-Hessian and complete Fourier-basis arguments are explicitly reused and credited. The new proof concerns the complete low-spectrum count, uniform exclusion of aliases, threshold decision, and comparison with the independent integer-grid asymptotic.
+
+\href{https://github.com/LeanPool/lean-pool/pull/1829}{LeanPool PR \#1829} merged on January 1, 2027 at the \href{https://github.com/LeanPool/lean-pool/tree/4d9cba1b7e6f082ce5ce293294c238dc36e7ff8e/LeanPool/C19WeylLaw}{immutable accepted revision \texttt{4d9cba1b}} after the strict precheck and applicable hosted checks passed. The \href{https://github.com/LeanPool/lean-pool/blob/4d9cba1b7e6f082ce5ce293294c238dc36e7ff8e/LeanPool/projects/c19-weyl-law.yaml}{accepted card} registers the ordered spatial law and unbounded off-spectrum witness, with the same theorem statements as the exact owner source. This is formal mathematical acceptance, not scientific peer review or empirical validation. The underlying owner Lean source is MIT-licensed.
+
+\section{Limitations and next research}
+The established result does not control a simultaneous limit in which $r$ and $L$ grow together. The required refinement may depend on the chosen radius. Nor can a single finite torus satisfy an unbounded-frequency Weyl count. This proof counts one scalar spatial Fourier character per label, not all physical degrees of freedom, polarization, internal-state or photon multiplicities.
+
+The native rest rate $19$ is fixed in the selected tangent. Dividing its entire frequency by $h$ would make the rest term diverge under refinement. A measured-frequency Weyl law requires a separately derived operational clock/ruler conversion or a justified different branch. A prepared massless branch has its own coupling and is not interchangeable with the present vacuum transverse sector.
+
+Further work includes exact-spectrum threshold boundary bounds, a uniform joint high-energy/refinement window, and an operational physical-scale readout. No experimental validation, physical clock/ruler calibration, nonlinear particle or interacting matter spectrum is established.
+
+\paragraph{AI transparency.} The author directed the mathematical investigation and selected its scope. OpenAI ChatGPT and Codex assisted with research, Lean proof development, verification and manuscript drafting; AI systems are not authors. Formal software verification is distinct from independent scientific peer review and experimental validation.
+
+\paragraph{Proposed publication license.} \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)}. Underlying proof source retains its existing MIT license.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Core} G. D. Partin, C19Core, \href{https://github.com/gpartin/C19Core/tree/8a93eee2bf11813d8aabc2bec2dac035f96df7a2}{pinned native action and geometry (8a93eee)}.
+\bibitem{Dirac} G. D. Partin, LeanDiracDerivation, \href{https://github.com/gpartin/LeanDiracDerivation/tree/2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2}{pinned finite Fourier and action-Hessian provider (2f6c5c4)}.
+\bibitem{Grid} Mathlib contributors, \href{https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/BoxIntegral/UnitPartition.lean}{UnitPartition: real-scale lattice-point counting}, declarations \texttt{tendsto\_card\_div\_pow\_atTop\_volume} and its real-radius version.
+\bibitem{Volume} Mathlib contributors, \href{https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/MeasureTheory/Measure/Lebesgue/VolumeOfBalls.lean}{Volume of balls in Euclidean spaces}, including the three-dimensional closed unit-ball volume.
+\bibitem{Owner} G. D. Partin, LeanWeylLawDerivation, \href{https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572}{exact owner formalization}; \href{https://github.com/gpartin/LeanWeylLawDerivation/blob/13063629696e6d0a0c5f9f018037ecb3d1456572/docs/STAGE6_RED_TEAM.md}{Stage 6 claim audit} (2027).
+\end{thebibliography}
+\end{document}

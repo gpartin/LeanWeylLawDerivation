@@ -1,0 +1,1 @@
+The manuscript and PDF in this folder are licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/). The existing repository software license is unchanged.
