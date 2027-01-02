@@ -1,0 +1,20 @@
+{
+  "id": 25885357,
+  "doi": "10.5281/zenodo.25885357",
+  "title": "An ordered spatial Weyl law for an action-derived reciprocal two-field lattice",
+  "repo": "LeanWeylLawDerivation",
+  "files": {
+    "Weyl-v1.pdf": "4869de2ae3169be4bcc7a0d438ed732d",
+    "Weyl-v1.tex": "1edafb3dba0da604901b54dfcf536471"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25885357",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25885356",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0",
+  "publication_date": "2027-01-01",
+  "owner_commit": "13063629696e6d0a0c5f9f018037ecb3d1456572",
+  "owner_verified_run": 53206750577,
+  "accepted_pool_pr": 1829,
+  "accepted_pool_merge": "4d9cba1b7e6f082ce5ce293294c238dc36e7ff8e"
+}

@@ -1,0 +1,3 @@
+# Preserve exact published archive bytes.
+*.tex -text !eol whitespace=-blank-at-eol
+*.pdf -text
